@@ -58,3 +58,15 @@ describe("resolveGroup (rule v2)", () => {
     for (const field of ["entries_status", "course_map_url"]) expect(resolveGroup([g("a", "x", "1", { field }), g("b", "x", "2", { field })]).accept).toEqual([]);
   });
 });
+
+describe("organiser's word sticks", () => {
+  it("holds research that differs from what the organiser sent, and lets agreeing research through", async () => {
+    const { blockedByOrganiser } = await import("./research-auto-review");
+    expect(blockedByOrganiser([
+      { id: "org", raw_value: "09:30", organiserAccepted: true, reviewed: true },
+      { id: "differs", raw_value: "10:00", organiserAccepted: false, reviewed: false },
+      { id: "agrees", raw_value: " 09:30 ", organiserAccepted: false, reviewed: false },
+    ])).toEqual(["differs"]);
+    expect(blockedByOrganiser([{ id: "a", raw_value: "10:00", organiserAccepted: false, reviewed: false }])).toEqual([]);
+  });
+});

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-rout
 import { Calendar, MapPin, Tag, ExternalLink, Mountain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShareRace } from "@/components/site/ShareRace";
-import { RaceFactsSection, RaceFactsContactLine, formatLastChecked } from "@/components/event/RaceFactsBox";
+import { RaceFactsSection, RaceFactsContactLine, OrganiserWords, formatConfirmedMonth, formatLastChecked } from "@/components/event/RaceFactsBox";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -395,7 +395,12 @@ function EventDetailPage() {
     destinations,
     raceFacts,
     monthCounts,
+    media,
+    organiserConfirmedAt,
   } = loaderData;
+  // Organiser-sent pictures: one top picture (banner, else photo) and a small logo by the name.
+  const topPicture = media.find((m) => m.kind === "banner") ?? media.find((m) => m.kind === "photo");
+  const raceLogo = media.find((m) => m.kind === "logo");
 
   // Site-wide link-trust policy: aggregator URLs are never rendered as
   // links, homepages are "Visit organiser website", and only event-specific
@@ -566,9 +571,31 @@ function EventDetailPage() {
             </BreadcrumbList>
           </Breadcrumb>
 
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            {e.name}
-          </h1>
+          {topPicture && (
+            <img
+              src={topPicture.url}
+              alt={topPicture.alt}
+              width={topPicture.width}
+              height={topPicture.height}
+              fetchPriority="high"
+              className="mt-4 w-full h-auto max-h-80 rounded-xl border border-border object-cover"
+            />
+          )}
+
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+            <h1 className="min-w-0 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+              {e.name}
+            </h1>
+            {raceLogo && (
+              <img
+                src={raceLogo.url}
+                alt={raceLogo.alt}
+                width={raceLogo.width}
+                height={raceLogo.height}
+                className="h-14 sm:h-20 w-auto max-w-32 sm:max-w-44 shrink-0 object-contain"
+              />
+            )}
+          </div>
 
           <div className="mt-5 space-y-2 text-base text-muted-foreground">
             {dateLabel && (
@@ -767,11 +794,15 @@ function EventDetailPage() {
           )}
 
           <RaceFactsSection facts={raceFacts} />
+          <OrganiserWords facts={raceFacts} />
 
           <div className="mt-2 text-xs text-muted-foreground">
             {listingAdded ? `Listed ${listingAdded}` : "Listed recently"}
             {raceFacts.lastChecked && (
               <> · Data last checked {formatLastChecked(raceFacts.lastChecked)}</>
+            )}
+            {organiserConfirmedAt && (
+              <> · Confirmed by the organiser, {formatConfirmedMonth(organiserConfirmedAt)}</>
             )}
           </div>
 

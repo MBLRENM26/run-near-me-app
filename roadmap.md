@@ -1,5 +1,14 @@
 # Roadmap (19 Oct 2026)
 
+## Organiser updates that publish themselves (approved 3 Dec 2026)
+Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
+- [x] 1. Private storage for packs and pictures; publish/undo action; later research cannot override organiser details; 15 rule tests. Not done: applying date/venue/entry-link changes (currently always held), carrying logo/photos to next year's edition, moving the Peninsula photo across
+- [x] 2. Automatic reading + rules proven on the Baddow pack 3 Dec: script read (8 details published, 7 confirmed), logo + banner published, advert rejected (17 May vs 16 May), medal sheet held; undo verified. PDFs are held as unreadable for now
+- [ ] 3. Race page built in preview (logo, top picture, On the day, From the organiser, Confirmed line); waiting on Mike's look at the Baddow page, then publish. Not done: organiser photos on race cards
+- [x] 4. Admin drop box at /admin/organiser-updates (needs publish to use on the live site)
+- [ ] 5. Private link per race for organisers + automatic "done" reply
+- [ ] 6. Weekly summary email with undo
+
 ## Current priority (agreed 6 Nov 2026)
 - [x] Evidence-backed initial coverage audit: seven official sources / 15 Kent leads, four absent 2027 edition candidates, eight national missing-pin rows, two Kent duplicate clusters and geography/destination corrections. Read-only results and reusable SQL: docs/current/RENM-coverage-audit-2026-11-06.md. No live changes or old regional imports.
 - [x] Design ongoing automated coverage/freshness checks: separate receipt health, national integrity exceptions and Kent calendar discovery, with delta-only private reports and a proposed four-week trial. Design recorded in the audit; no schedule enabled.

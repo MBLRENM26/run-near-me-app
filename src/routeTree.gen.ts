@@ -77,6 +77,7 @@ import { Route as AdminShellAdminSourceResearchRouteImport } from './routes/_adm
 import { Route as AdminShellAdminSearchRouteImport } from './routes/_adminShell.admin.search'
 import { Route as AdminShellAdminRevenueRouteImport } from './routes/_adminShell.admin.revenue'
 import { Route as AdminShellAdminRecurrenceRouteImport } from './routes/_adminShell.admin.recurrence'
+import { Route as AdminShellAdminOrganiserUpdatesRouteImport } from './routes/_adminShell.admin.organiser-updates'
 import { Route as AdminShellAdminOrganiserIdentitiesRouteImport } from './routes/_adminShell.admin.organiser-identities'
 import { Route as AdminShellAdminOrganiserGapRouteImport } from './routes/_adminShell.admin.organiser-gap'
 import { Route as AdminShellAdminFactPreviewRouteImport } from './routes/_adminShell.admin.fact-preview'
@@ -90,6 +91,7 @@ import { Route as AdminShellAdminClubsIndexRouteImport } from './routes/_adminSh
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.$id'
 import { Route as ApiPublicIngestWatchlistRouteImport } from './routes/api/public/ingest/watchlist'
 import { Route as ApiPublicIngestResearchRouteImport } from './routes/api/public/ingest/research'
 import { Route as ApiPublicIngestChangeReportRouteImport } from './routes/api/public/ingest/change-report'
@@ -465,6 +467,12 @@ const AdminShellAdminRecurrenceRoute =
     path: '/admin/recurrence',
     getParentRoute: () => AdminShellRoute,
   } as any)
+const AdminShellAdminOrganiserUpdatesRoute =
+  AdminShellAdminOrganiserUpdatesRouteImport.update({
+    id: '/admin/organiser-updates',
+    path: '/admin/organiser-updates',
+    getParentRoute: () => AdminShellRoute,
+  } as any)
 const AdminShellAdminOrganiserIdentitiesRoute =
   AdminShellAdminOrganiserIdentitiesRouteImport.update({
     id: '/admin/organiser-identities',
@@ -537,6 +545,11 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
+  id: '/api/public/media/$id',
+  path: '/api/public/media/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicIngestWatchlistRoute =
@@ -722,6 +735,7 @@ export interface FileRoutesByFullPath {
   '/admin/fact-preview': typeof AdminShellAdminFactPreviewRoute
   '/admin/organiser-gap': typeof AdminShellAdminOrganiserGapRoute
   '/admin/organiser-identities': typeof AdminShellAdminOrganiserIdentitiesRouteWithChildren
+  '/admin/organiser-updates': typeof AdminShellAdminOrganiserUpdatesRoute
   '/admin/recurrence': typeof AdminShellAdminRecurrenceRoute
   '/admin/revenue': typeof AdminShellAdminRevenueRoute
   '/admin/search': typeof AdminShellAdminSearchRoute
@@ -757,6 +771,7 @@ export interface FileRoutesByFullPath {
   '/api/public/ingest/change-report': typeof ApiPublicIngestChangeReportRoute
   '/api/public/ingest/research': typeof ApiPublicIngestResearchRoute
   '/api/public/ingest/watchlist': typeof ApiPublicIngestWatchlistRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -825,6 +840,7 @@ export interface FileRoutesByTo {
   '/admin/fact-preview': typeof AdminShellAdminFactPreviewRoute
   '/admin/organiser-gap': typeof AdminShellAdminOrganiserGapRoute
   '/admin/organiser-identities': typeof AdminShellAdminOrganiserIdentitiesRouteWithChildren
+  '/admin/organiser-updates': typeof AdminShellAdminOrganiserUpdatesRoute
   '/admin/recurrence': typeof AdminShellAdminRecurrenceRoute
   '/admin/revenue': typeof AdminShellAdminRevenueRoute
   '/admin/search': typeof AdminShellAdminSearchRoute
@@ -860,6 +876,7 @@ export interface FileRoutesByTo {
   '/api/public/ingest/change-report': typeof ApiPublicIngestChangeReportRoute
   '/api/public/ingest/research': typeof ApiPublicIngestResearchRoute
   '/api/public/ingest/watchlist': typeof ApiPublicIngestWatchlistRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -930,6 +947,7 @@ export interface FileRoutesById {
   '/_adminShell/admin/fact-preview': typeof AdminShellAdminFactPreviewRoute
   '/_adminShell/admin/organiser-gap': typeof AdminShellAdminOrganiserGapRoute
   '/_adminShell/admin/organiser-identities': typeof AdminShellAdminOrganiserIdentitiesRouteWithChildren
+  '/_adminShell/admin/organiser-updates': typeof AdminShellAdminOrganiserUpdatesRoute
   '/_adminShell/admin/recurrence': typeof AdminShellAdminRecurrenceRoute
   '/_adminShell/admin/revenue': typeof AdminShellAdminRevenueRoute
   '/_adminShell/admin/search': typeof AdminShellAdminSearchRoute
@@ -965,6 +983,7 @@ export interface FileRoutesById {
   '/api/public/ingest/change-report': typeof ApiPublicIngestChangeReportRoute
   '/api/public/ingest/research': typeof ApiPublicIngestResearchRoute
   '/api/public/ingest/watchlist': typeof ApiPublicIngestWatchlistRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -1035,6 +1054,7 @@ export interface FileRouteTypes {
     | '/admin/fact-preview'
     | '/admin/organiser-gap'
     | '/admin/organiser-identities'
+    | '/admin/organiser-updates'
     | '/admin/recurrence'
     | '/admin/revenue'
     | '/admin/search'
@@ -1070,6 +1090,7 @@ export interface FileRouteTypes {
     | '/api/public/ingest/change-report'
     | '/api/public/ingest/research'
     | '/api/public/ingest/watchlist'
+    | '/api/public/media/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1138,6 +1159,7 @@ export interface FileRouteTypes {
     | '/admin/fact-preview'
     | '/admin/organiser-gap'
     | '/admin/organiser-identities'
+    | '/admin/organiser-updates'
     | '/admin/recurrence'
     | '/admin/revenue'
     | '/admin/search'
@@ -1173,6 +1195,7 @@ export interface FileRouteTypes {
     | '/api/public/ingest/change-report'
     | '/api/public/ingest/research'
     | '/api/public/ingest/watchlist'
+    | '/api/public/media/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1242,6 +1265,7 @@ export interface FileRouteTypes {
     | '/_adminShell/admin/fact-preview'
     | '/_adminShell/admin/organiser-gap'
     | '/_adminShell/admin/organiser-identities'
+    | '/_adminShell/admin/organiser-updates'
     | '/_adminShell/admin/recurrence'
     | '/_adminShell/admin/revenue'
     | '/_adminShell/admin/search'
@@ -1277,6 +1301,7 @@ export interface FileRouteTypes {
     | '/api/public/ingest/change-report'
     | '/api/public/ingest/research'
     | '/api/public/ingest/watchlist'
+    | '/api/public/media/$id'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1361,6 +1386,7 @@ export interface RootRouteChildren {
   ApiPublicIngestChangeReportRoute: typeof ApiPublicIngestChangeReportRoute
   ApiPublicIngestResearchRoute: typeof ApiPublicIngestResearchRoute
   ApiPublicIngestWatchlistRoute: typeof ApiPublicIngestWatchlistRoute
+  ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -1845,6 +1871,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminShellAdminRecurrenceRouteImport
       parentRoute: typeof AdminShellRoute
     }
+    '/_adminShell/admin/organiser-updates': {
+      id: '/_adminShell/admin/organiser-updates'
+      path: '/admin/organiser-updates'
+      fullPath: '/admin/organiser-updates'
+      preLoaderRoute: typeof AdminShellAdminOrganiserUpdatesRouteImport
+      parentRoute: typeof AdminShellRoute
+    }
     '/_adminShell/admin/organiser-identities': {
       id: '/_adminShell/admin/organiser-identities'
       path: '/admin/organiser-identities'
@@ -1934,6 +1967,13 @@ declare module '@tanstack/react-router' {
       path: '/lovable/email/auth/preview'
       fullPath: '/lovable/email/auth/preview'
       preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media/$id': {
+      id: '/api/public/media/$id'
+      path: '/api/public/media/$id'
+      fullPath: '/api/public/media/$id'
+      preLoaderRoute: typeof ApiPublicMediaIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/ingest/watchlist': {
@@ -2109,6 +2149,7 @@ interface AdminShellRouteChildren {
   AdminShellAdminFactPreviewRoute: typeof AdminShellAdminFactPreviewRoute
   AdminShellAdminOrganiserGapRoute: typeof AdminShellAdminOrganiserGapRoute
   AdminShellAdminOrganiserIdentitiesRoute: typeof AdminShellAdminOrganiserIdentitiesRouteWithChildren
+  AdminShellAdminOrganiserUpdatesRoute: typeof AdminShellAdminOrganiserUpdatesRoute
   AdminShellAdminRecurrenceRoute: typeof AdminShellAdminRecurrenceRoute
   AdminShellAdminRevenueRoute: typeof AdminShellAdminRevenueRoute
   AdminShellAdminSearchRoute: typeof AdminShellAdminSearchRoute
@@ -2134,6 +2175,7 @@ const AdminShellRouteChildren: AdminShellRouteChildren = {
   AdminShellAdminOrganiserGapRoute: AdminShellAdminOrganiserGapRoute,
   AdminShellAdminOrganiserIdentitiesRoute:
     AdminShellAdminOrganiserIdentitiesRouteWithChildren,
+  AdminShellAdminOrganiserUpdatesRoute: AdminShellAdminOrganiserUpdatesRoute,
   AdminShellAdminRecurrenceRoute: AdminShellAdminRecurrenceRoute,
   AdminShellAdminRevenueRoute: AdminShellAdminRevenueRoute,
   AdminShellAdminSearchRoute: AdminShellAdminSearchRoute,
@@ -2247,6 +2289,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicIngestChangeReportRoute: ApiPublicIngestChangeReportRoute,
   ApiPublicIngestResearchRoute: ApiPublicIngestResearchRoute,
   ApiPublicIngestWatchlistRoute: ApiPublicIngestWatchlistRoute,
+  ApiPublicMediaIdRoute: ApiPublicMediaIdRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

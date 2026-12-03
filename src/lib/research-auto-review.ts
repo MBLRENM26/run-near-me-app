@@ -113,3 +113,16 @@ export function resolveGroup(facts: GroupFact[]): GroupDecision {
   out.supersede = out.supersede.filter((id) => !out.accept.includes(id));
   return out;
 }
+
+/** Reviews written when an organiser's own material is published carry this prefix. */
+export const ORGANISER_REVIEWER_PREFIX = "organiser:";
+
+/**
+ * Organiser's word sticks: within one race+field group, research that differs from a value
+ * the organiser sent is never accepted automatically. Returns the ids to hold for a person.
+ */
+export function blockedByOrganiser(facts: { id: string; raw_value: string; organiserAccepted: boolean; reviewed: boolean }[]): string[] {
+  const organiser = facts.filter((f) => f.organiserAccepted).map((f) => norm(f.raw_value));
+  if (!organiser.length) return [];
+  return facts.filter((f) => !f.organiserAccepted && !f.reviewed && !organiser.includes(norm(f.raw_value))).map((f) => f.id);
+}

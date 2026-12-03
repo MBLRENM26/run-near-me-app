@@ -64,7 +64,7 @@ export async function runCoverageCheck() {
       receipts.push({ label: source.label, url: source.url, checkedAt: now.toISOString(), status: e instanceof Error ? e.message : "Website unavailable", links: [], leads: [] });
     }
   }
-  const { error: saveError } = await db.from("coverage_reports").update({ calendars: receipts as unknown as import("@/integrations/supabase/types").Json }).eq("id", report.id);
+  const { error: saveError } = await db.from("coverage_reports").update({ calendars: receipts as unknown as NonNullable<import("@/integrations/supabase/types").Json> }).eq("id", report.id);
   if (saveError) throw new Error(saveError.message);
   return { ok: true, id: report.id, calendarsChecked: receipts.length };
 }

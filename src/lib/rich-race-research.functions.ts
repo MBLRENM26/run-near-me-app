@@ -131,7 +131,15 @@ const loadAll = createServerOnlyFn(async (db: Awaited<ReturnType<typeof dbForAdm
 const runAutoReview = createServerOnlyFn(async (db: Awaited<ReturnType<typeof dbForAdmin>>) => {
   const { triageFact, AUTO_RULE } = await import("./research-auto-review");
   const { assertions, latest } = await loadAll(db);
-  const toAccept = assertions.filter((a) => !latest.has(a.id) && triageFact(a).kind === "auto");
+  // Organiser's word sticks: research that differs from an organiser-sent value waits for a person.
+  const { blockedByOrganiser, ORGANISER_REVIEWER_PREFIX } = await import("./research-auto-review");
+  const byGroup = new Map<string, AssertionRow[]>();
+  for (const a of assertions) byGroup.set(`${a.slug}|${a.field}`, [...(byGroup.get(`${a.slug}|${a.field}`) ?? []), a]);
+  const blocked = new Set<string>();
+  for (const g of byGroup.values()) {
+    for (const id of blockedByOrganiser(g.map((f) => { const r = latest.get(f.id); return { id: f.id, raw_value: f.raw_value, organiserAccepted: r?.action === "accept" && r.reviewer_identity.startsWith(ORGANISER_REVIEWER_PREFIX), reviewed: !!r }; }))) blocked.add(id);
+  }
+  const toAccept = assertions.filter((a) => !latest.has(a.id) && !blocked.has(a.id) && triageFact(a).kind === "auto");
   for (const part of chunk(toAccept, 500)) {
     const r = await db.from("race_research_fact_reviews").insert(part.map((a) => ({ assertion_id: a.id, action: "auto_accept", note: "Verified, quoted, organiser-owned source, matched edition, no conflicts", reviewer_identity: AUTO_RULE })));
     if (r.error) throw new Error(r.error.message);
@@ -139,7 +147,7 @@ const runAutoReview = createServerOnlyFn(async (db: Awaited<ReturnType<typeof db
   }
   // Rule v2: newer pass wins; values confirmed more than once are accepted.
   const { resolveGroup, AUTO_RULE_V2 } = await import("./research-auto-review");
-  const b = await db.from("race_research_batches").select("id,created_at");
+  const b = await db.from("race_research_batches").select("id,created_at,origin");
   if (b.error) throw new Error(b.error.message);
   const batchAt = new Map((b.data ?? []).map((x) => [x.id as string, x.created_at as string]));
   const groups = new Map<string, AssertionRow[]>();
@@ -149,7 +157,7 @@ const runAutoReview = createServerOnlyFn(async (db: Awaited<ReturnType<typeof db
     if (facts.length < 2) continue;
     const human = (id: string) => { const r = latest.get(id); return !!r && !r.reviewer_identity.startsWith("auto:"); };
     const d = resolveGroup(facts.map((f) => ({ ...f, batch_created_at: batchAt.get(f.batch_id) ?? "", reviewed: human(f.id) })));
-    for (const id of d.accept) if (!["accept", "auto_accept"].includes(latest.get(id)?.action ?? "")) v2.push({ assertion_id: id, action: "auto_accept", note: "Newer pass or confirmed more than once", reviewer_identity: AUTO_RULE_V2 });
+    for (const id of d.accept) if (!blocked.has(id) && !["accept", "auto_accept"].includes(latest.get(id)?.action ?? "")) v2.push({ assertion_id: id, action: "auto_accept", note: "Newer pass or confirmed more than once", reviewer_identity: AUTO_RULE_V2 });
     for (const id of d.supersede) if (latest.get(id)?.action !== "reject") v2.push({ assertion_id: id, action: "reject", note: "Superseded by newer pass", reviewer_identity: AUTO_RULE_V2 });
   }
   for (const part of chunk(v2, 500)) {
@@ -157,13 +165,14 @@ const runAutoReview = createServerOnlyFn(async (db: Awaited<ReturnType<typeof db
     if (r.error) throw new Error(r.error.message);
     for (const x of part) latest.set(x.assertion_id, x);
   }
-  return { assertions, latest, accepted: toAccept.length + v2.length };
+  const organiserBatches = new Set((b.data ?? []).filter((x) => x.origin === "organiser_direct").map((x) => x.id as string));
+  return { assertions, latest, accepted: toAccept.length + v2.length, blocked, organiserBatches };
 });
 
 export const researchOverview = createServerFn({ method: "GET" }).handler(async () => {
   const db = await dbForAdmin();
   const { triageFact, AUTO_RULE } = await import("./research-auto-review");
-  const { assertions, latest } = await runAutoReview(db);
+  const { assertions, latest, blocked, organiserBatches } = await runAutoReview(db);
   const needsYou: { id: string; slug: string; field: string; raw_value: string; evidence_quote: string; source_url: string; reason: string; others: { id: string; value: string }[] }[] = [];
   const accepted: { slug: string; field: string; value: string; auto: boolean; checked_at: string }[] = [];
   let parked = 0, dismissed = 0, auto = 0;
@@ -171,7 +180,9 @@ export const researchOverview = createServerFn({ method: "GET" }).handler(async 
     const rv = latest.get(a.id);
     if (rv?.action === "accept" || rv?.action === "auto_accept") { accepted.push({ slug: a.slug, field: a.field, value: a.raw_value, auto: rv.action === "auto_accept", checked_at: a.checked_at }); if (rv.action === "auto_accept") auto++; continue; }
     if (rv?.action === "reject") { dismissed++; continue; }
-    const t = triageFact(a);
+    // Organiser-sent details are handled on the organiser updates page, including undo.
+    if (organiserBatches.has(a.batch_id)) { dismissed++; continue; }
+    const t = blocked.has(a.id) ? { kind: "needs_you" as const, reason: "Different from what the organiser sent" } : triageFact(a);
     if (t.kind === "parked") { parked++; continue; }
     const reason = t.kind === "needs_you" ? t.reason : rv?.action === "revoke" ? "Automatic acceptance was undone" : "Needs a look";
     const others = assertions.filter((o) => o.id !== a.id && o.slug === a.slug && o.field === a.field && o.raw_value !== a.raw_value).map((o) => ({ id: o.id, value: o.raw_value }));

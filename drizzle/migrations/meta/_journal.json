@@ -50,6 +50,13 @@
       "when": 1795510623830,
       "tag": "0006_harden_admin_session_and_view",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796326326046,
+      "tag": "0007_organiser_packs",
+      "breakpoints": true
     }
   ]
 }

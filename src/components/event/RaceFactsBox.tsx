@@ -26,6 +26,16 @@ const PROSE_GROUPS: { title: string; fields: [string, string][] }[] = [
     ],
   },
   {
+    title: "On the day",
+    fields: [
+      ["fun_run", "Fun run"],
+      ["medal", "Medal"],
+      ["tshirt", "T-shirt"],
+      ["on_the_day", "At the venue"],
+      ["charity", "Charity"],
+    ],
+  },
+  {
     title: "Getting there",
     fields: [
       ["parking", "Parking"],
@@ -76,7 +86,6 @@ export type RaceFactsProps = { facts: { field: string; value: string }[]; lastCh
 
 /** Renders the race details briefing only when the race has accepted facts; null otherwise. */
 export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
-  if (!facts.facts.length) return null;
   const row = new Map<string, string>();
   for (const f of facts.facts) {
     row.set(f.field, row.has(f.field) && row.get(f.field) !== f.value ? `${row.get(f.field)}; ${f.value}` : f.value);
@@ -88,6 +97,7 @@ export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
     items: g.fields.filter(([k]) => row.has(k)),
   })).filter((g) => g.items.length);
 
+  if (!badges.length && !groups.length) return null;
   return (
     <section className="mt-6">
       <p className="text-sm text-muted-foreground">What you need to know</p>
@@ -122,6 +132,22 @@ export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
       ))}
     </section>
   );
+}
+
+/** The organiser's own words, shown exactly as sent and clearly marked. */
+export function OrganiserWords({ facts }: { facts: RaceFactsProps }) {
+  const words = facts.facts.find((f) => f.field === "organiser_words")?.value;
+  if (!words) return null;
+  return (
+    <figure className="mt-6 border-l-4 border-primary pl-4">
+      <figcaption className="text-sm font-semibold text-foreground">From the organiser</figcaption>
+      <blockquote className="mt-1 text-sm leading-relaxed text-foreground">{words}</blockquote>
+    </figure>
+  );
+}
+
+export function formatConfirmedMonth(iso: string): string {
+  return iso ? new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
 }
 
 export function RaceFactsContactLine() {

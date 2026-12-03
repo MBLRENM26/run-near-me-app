@@ -670,6 +670,10 @@ export type EventPageData = {
   indexability: import("@/lib/event-indexability").IndexabilityResult;
   /** Accepted research facts for the race details box (never includes entries_status / course_map_url). */
   raceFacts: { facts: { field: string; value: string }[]; lastChecked: string };
+  /** Pictures the organiser sent that passed the organiser rules (newest first). Never raw files or senders. */
+  media: { kind: "logo" | "photo" | "banner" | "course_map"; url: string; alt: string; width: number; height: number }[];
+  /** ISO time of the latest organiser update still in force for this race, or "". */
+  organiserConfirmedAt: string;
   /** Trusted-race counts for this race's month page and distance-month page (null = not counted). */
   monthCounts: { month: number | null; distance: number | null };
 };
@@ -1329,6 +1333,22 @@ export const getEventPageData = createServerFn({ method: "GET" })
       }
     }
 
+    // ----- Organiser-sent pictures and confirmation (approved rows only) -----
+    const media: EventPageData["media"] = [];
+    let organiserConfirmedAt = "";
+    {
+      const [{ data: mediaRows }, { data: packRows }] = await Promise.all([
+        supabaseAdmin.from("event_media").select("id, kind, alt, width, height, edition_date").eq("event_id", event.id).is("removed_at", null).order("created_at", { ascending: false }).limit(12),
+        supabaseAdmin.from("organiser_packs").select("processed_at").eq("event_id", event.id).eq("status", "processed").order("processed_at", { ascending: false }).limit(1),
+      ]);
+      for (const m of mediaRows ?? []) {
+        // A course map belongs to the edition it was sent for.
+        if (m.kind === "course_map" && m.edition_date !== event.date_from) continue;
+        media.push({ kind: m.kind as EventPageData["media"][number]["kind"], url: `/api/public/media/${m.id}`, alt: m.alt, width: m.width, height: m.height });
+      }
+      organiserConfirmedAt = packRows?.[0]?.processed_at ?? "";
+    }
+
     // Same counting as the month pages, so links and page totals agree.
     const monthCounts: EventPageData["monthCounts"] = { month: null, distance: null };
     {
@@ -1361,6 +1381,8 @@ export const getEventPageData = createServerFn({ method: "GET" })
       destinations,
       indexability,
       raceFacts,
+      media,
+      organiserConfirmedAt,
     };
   });
 

@@ -17,6 +17,7 @@
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.42.4",
     "@hookform/resolvers": "^5.2.2",
+    "@lovable.dev/ai-gateway": "^0.1.21",
     "@lovable.dev/email-js": "0.5.0",
     "@lovable.dev/mcp-js": "^0.24.0",
     "@lovable.dev/webhooks-js": "0.0.3",
@@ -59,6 +60,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
+    "fflate": "^0.8.3",
     "htmlparser2": "10.1.0",
     "input-otp": "^1.4.2",
     "leaflet": "^1.9.4",

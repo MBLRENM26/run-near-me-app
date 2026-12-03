@@ -100,6 +100,7 @@ function AdminLayout() {
               Sync runs
             </Link>
             <Link to="/admin/coverage" className="text-sm font-medium text-foreground hover:text-primary">Coverage checks</Link>
+            <Link to="/admin/organiser-updates" className="text-sm font-medium text-foreground hover:text-primary">Organiser updates</Link>
             <Link
               to="/admin/source-research"
               className="text-sm font-medium text-foreground hover:text-primary"
