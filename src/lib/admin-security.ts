@@ -17,3 +17,16 @@ export function parseAdminPayload(payload: string): AdminTokenPayload | null {
 export function isAdminPayloadValid(p: AdminTokenPayload, nowMs: number, notBeforeMs: number): boolean {
   return p.expMs > nowMs && p.iatMs > notBeforeMs && p.iatMs <= nowMs + 60_000;
 }
+
+/** Only an actual password rejection should be presented as one. */
+export function classifyAdminLoginFailure(result: { reason: string; retryAfterS?: number }):
+  | { kind: "incorrect_password" }
+  | { kind: "rate_limited"; retryMinutes: number }
+  | { kind: "server_error" } {
+  if (result.reason === "incorrect_password") return { kind: "incorrect_password" };
+  if (result.reason === "rate_limited") {
+    const seconds = result.retryAfterS;
+    return { kind: "rate_limited", retryMinutes: typeof seconds === "number" && Number.isFinite(seconds) && seconds > 0 ? Math.max(1, Math.ceil(seconds / 60)) : 15 };
+  }
+  return { kind: "server_error" };
+}

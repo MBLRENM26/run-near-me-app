@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Eye, EyeOff } from "lucide-react";
 import { adminLogin } from "@/lib/admin.functions";
+import { classifyAdminLoginFailure } from "@/lib/admin-security";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +11,12 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
     meta: [
-      { title: "Admin login" },
+      { title: "Admin login — Running Events Near Me" },
+      { name: "description", content: "Sign in to manage Running Events Near Me." },
+      { property: "og:title", content: "Admin login — Running Events Near Me" },
+      { property: "og:description", content: "Sign in to manage Running Events Near Me." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -34,7 +40,10 @@ function AdminLoginPage() {
       if (res.ok) {
         await navigate({ to: "/admin" });
       } else {
-        setError("Incorrect password.");
+        const failure = classifyAdminLoginFailure(res);
+        setError(failure.kind === "incorrect_password" ? "Incorrect password."
+          : failure.kind === "rate_limited" ? `Too many sign-in attempts. Try again in ${failure.retryMinutes} ${failure.retryMinutes === 1 ? "minute" : "minutes"}.`
+          : "Sign-in is temporarily unavailable. Try again shortly.");
       }
     } catch {
       setError("Login failed. Try again.");
@@ -60,6 +69,8 @@ function AdminLoginPage() {
               <div className="relative">
                 <Input
                   id="password"
+                  name="password"
+                  autoComplete="current-password"
                   type={showPassword ? "text" : "password"}
                   autoFocus
                   required
