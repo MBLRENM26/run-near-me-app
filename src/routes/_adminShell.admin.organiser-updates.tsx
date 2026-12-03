@@ -110,7 +110,7 @@ function DropBox() {
       )}
       <div>
         <label htmlFor="pack-note" className="text-sm font-medium">Their message (optional)</label>
-        <textarea id="pack-note" value={note} onChange={(e) => setNote(e.target.value)} rows={4} placeholder="Paste the email text" className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+        <textarea id="pack-note" value={note} onChange={(e) => { setNote(e.target.value); setSubmissionError(""); }} rows={4} placeholder="Paste the email text" className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
       </div>
       <div>
         <label htmlFor="pack-sender" className="text-sm font-medium">Who sent it (optional, private)</label>
@@ -118,7 +118,7 @@ function DropBox() {
       </div>
       <div>
         <label htmlFor="pack-files" className="text-sm font-medium">Files</label>
-        <input id="pack-files" type="file" multiple accept="image/png,image/jpeg,image/webp,.docx,.txt,.pdf" onChange={(e) => setFiles(Array.from(e.target.files ?? []))} className="mt-1 block w-full text-sm" />
+        <input id="pack-files" type="file" multiple accept="image/png,image/jpeg,image/webp,.docx,.txt,.pdf" onChange={(e) => { setFiles(Array.from(e.target.files ?? [])); setSubmissionError(""); }} className="mt-1 block w-full text-sm" />
         {files.length > 0 && <p className="mt-1 text-xs text-muted-foreground">{files.map((f) => f.name).join(", ")}</p>}
       </div>
       <div className="flex items-center gap-3">
