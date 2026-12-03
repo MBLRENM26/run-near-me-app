@@ -4,7 +4,7 @@
   "path": "/mcp",
   "auth": {
     "type": "oauth",
-    "issuer": "https://bmfoyladahcfjixcwtcq.supabase.co/auth/v1",
+    "issuer": "https://c--4d23846f-51f7-431e-9f72-0558c5f190f3-prod.lovable.cloud/auth/v1",
     "resource": "https://runningeventsnearme.com/mcp",
     "resource_name": "Running Events Near Me",
     "accepted_audiences": [
