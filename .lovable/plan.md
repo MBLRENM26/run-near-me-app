@@ -1,91 +1,102 @@
-# Organiser updates: one safe way to change a listing
+# Organiser updates that publish themselves
 
-## Why this matters
+## Feasibility first: what the Baddow Races pack shows
 
-Organisers are now replying and asking for changes. Today there are two separate ways to change a listing, and neither fits "the organiser told me":
+I read all five files and compared them with what we hold for Rotary Baddow 10 Mile Road Race (16 May 2027).
 
-- The race edit screen changes the basics (date, place, links). I checked: it can refuse a date change when checked details are attached to the old date (this is what blocked the Peninsula 13.1 move), and a later weekly import can put back anything that is not specifically protected.
-- The race details box (start time, parking, course and so on) only accepts researched facts uploaded as files, each needing a web page and a quote. An email from the organiser has no place to go.
+| File | What it is | Can it be handled without you? |
+|---|---|---|
+| Publicity script (Word) | Date, venue and postcode, licence, chip timing, 10 mile + 2 mile fun run, medal, T-shirt, dogs welcome on the fun run, charity, website | Yes. Every fact is in plain text and can be read and checked automatically. The date matches ours. |
+| 2027 logo | Clean logo | Yes. |
+| Banner | Race name, distances, "Enter now at baddowraces.co.uk" | Yes, as the picture at the top of the page. No date or price on it. |
+| Early bird advert | Two crowd photos with "Sunday 17 May" and early-bird text | Must not be shown. 17 May is last year's date; this year is 16 May. A tired human would miss that; a rule that reads the text in every picture will not. |
+| Medal | Factory proof with order number and quantity 750 | Not as it is. It is an internal order sheet. This is the one item that needs a person, or a request for a real photo. |
 
-If each reply is handled by hand in two places, changes will be lost, undone by imports, or impossible to trace. This plan gives every organiser reply one route in.
+Verdict: four of five handled automatically, one flagged, and the automatic check caught a wrong date that manual pasting could have published. So yes, this can be automated, and it is safer automated than by hand, provided three things are true:
 
-## What you will get
+1. **We know it came from the organiser.** This is the one thing software cannot guess from a file. It is solved by where the pack arrives from (below), not by you checking.
+2. **Nothing is published that the files do not literally say.** Each fact must point to the exact words it came from, and the system confirms those words are really there. No rewriting, no guessing.
+3. **You can undo anything in one click**, after the fact, instead of approving before.
 
-1. **One "Organiser update" screen per race** (private, in admin)
-   - Open the race, press "Organiser update".
-   - Paste what the organiser wrote, pick who it came from and the date.
-   - Tick and fill only what they changed: date, start time, venue, entry link, website, distances, and the 15 race details already shown on race pages.
-   - Save once. The race page updates straight away. No approval step, because the organiser is the best source there is.
+Other things I confirmed:
+- There is currently no way for a file from an organiser to enter the site. The two existing routes are hand-editing a race, and uploading research spreadsheets.
+- A public "report a change" page already exists on each race, but it takes no files and waits for you.
+- A hand edit can be put back by a later weekly import unless it is specifically protected.
+- Only one race photo exists today, added by hand.
+- The pack contains things we have no place for yet: medal, T-shirt, charity, family fun run, what is on at the venue.
+- I cannot confirm that the site can receive forwarded emails directly, so the plan does not rely on that.
 
-2. **Organiser's word wins and sticks**
-   - Anything an organiser gave us beats what research or imports say.
-   - Weekly imports and later research cannot quietly overwrite it. If they disagree, the organiser's version stays and the disagreement appears in your existing exceptions list.
-   - A date change is handled in the same save, without the "not allowed" block.
+## How it will work
 
-3. **Every change can be traced and undone**
-   - Each update keeps what was said, when, by which organisation, and what the listing showed before.
-   - One "Undo this update" button puts the listing back.
+```text
+Organiser gets your email  ->  clicks their private link  ->  drops files / types a note
+                                        |
+                          read, match, check automatically
+                                        |
+            passes the rules  ----------+----------  something does not add up
+                    |                                        |
+          published straight away                    held, one line telling you why
+                    |
+     organiser gets "done, here is your page"      weekly summary to you, undo on each item
+```
 
-4. **Tied to this year's race**
-   - Details are attached to the edition they were given for. When next year's race is added, they are shown to you as "confirm for next year" rather than copied across as fact. That gives you a natural reason to write to the organiser again.
+1. **A private link for each race, in your outreach email.** "Anything to add or change? Send it here." No account, no password. Because the link is sent only to the address on their official website, what arrives through it is treated as the organiser's word. This removes you from the intake entirely.
+2. **A drop box for replies already in your inbox.** Drag the email and its attachments in. No typing, no ticking.
+3. **Automatic reading.** Text and pictures are read; facts are pulled out with the exact words they came from; each picture is sorted into logo, photo, banner, advert or internal document.
+4. **Automatic publishing when the rules pass:**
+   - New details and details that agree with ours: published.
+   - A change to date, venue or entry link: published only if their website says the same; otherwise held.
+   - Logo, clean photo, banner: published, each in a fixed place on the page.
+   - Any picture showing a date or year that differs from this race, a price, or offer wording: never shown; its facts are still read and checked.
+   - Internal documents, and photos where children are the main subject: held.
+   - Prices and "entries open / sold out": never published (existing rule).
+5. **Organiser's word sticks.** Imports and later research cannot overwrite it. A disagreement goes to your exceptions list.
+6. **More to say about a race.** New details: medal, T-shirt, charity supported, family or fun run, what is on at the venue. Plus an optional short "From the organiser" passage in their own words, clearly marked, never rewritten.
+7. **You see results, not requests.** A weekly email: what was published, what was held and why, with undo. Race pages show "Confirmed by the organiser, December 2026".
+8. **Tied to this year.** Facts and course maps belong to the edition they were sent for; logo and photos carry forward.
 
-5. **A reply ready to send**
-   - After saving, the screen shows a short reply you can copy: what changed, the link to their page, and the race list code for their own website. The app sends nothing itself.
+## Where you are still needed
 
-6. **Pictures and graphics from organisers**
-   - Today only one race photo exists (Peninsula 13.1), and it is built into the site by hand and shows on the race card only. That will not cope with organisers sending pictures.
-   - In the same "Organiser update" screen you can add what they sent, and say what each one is: **photo**, **logo**, **course map or route graphic**, or **poster / flyer**.
-   - Each type has one fixed place, so pages stay tidy whatever arrives:
-     - Photo: the race card and the top of the race page.
-     - Logo: small, beside the race name.
-     - Course map or route graphic: in the race details, under the course information.
-     - Poster / flyer: not shown as a picture (they go out of date and are hard to read on a phone). You copy any useful facts from it into the race details instead, and it is kept on file as evidence.
-   - Every picture needs one tick: "the organiser sent this for their listing". Without it, it is stored but not shown.
-   - Pictures are resized automatically, need a short description for people who cannot see them, and can be taken down with one click.
-   - A photo or logo stays with the race for future years. A course map is tied to the year it was sent for.
-
-7. **Shown on the race page**
-   - A short line next to "Data last checked": "Confirmed by the organiser, December 2026".
-
-## What stays out
-
-- No organiser login or self-service editing. You stay the gatekeeper.
-- No prices or "entries open / sold out" on pages (existing rule).
-- No pictures taken from organisers' websites or made by AI; only ones they send you (existing rule).
-- No galleries, videos or free-text descriptions written by organisers in this step.
-- No automatic emails.
-- The public contact form stays as it is; messages from it are entered through the same screen.
+- The held items only. On the Baddow pack that is one: the medal sheet.
+- Sending the outreach emails (now with the private link).
 
 ## Build order
 
-1. Confirm by test exactly which fields an import can currently overwrite after a hand edit, and record the result.
-2. Private storage for organiser updates, and the single save / undo action.
-3. Rules: organiser beats research and imports; edition binding; disagreements go to the exceptions list. Small tests for each rule.
-4. The admin screen and the copy-ready reply.
-5. Pictures: storage, the four types and their places on the page. I will show you a mock-up of a race page with a photo, logo and course map before it goes live.
-6. The "Confirmed by the organiser" line on race pages.
-7. Enter the 4 to 5 replies you already have as the first real use, check each page, then publish.
+1. Private storage for packs and pictures; the single publish and undo action; protection from imports. Tests.
+2. Automatic reading and the publishing rules, proven on the Baddow pack: the result must be four published, advert rejected for the wrong date, medal held.
+3. Race page: logo, top picture, new details, "From the organiser", "Confirmed by the organiser". I will show you a mock-up of the Baddow page before it goes live.
+4. Drop box in admin, so the four or five replies you already have go through.
+5. Private link for organisers, added to your outreach wording, and the automatic "done" reply.
+6. Weekly summary email with undo.
 
-Size: about three to four working sessions. Steps 1 to 4 are private and change nothing a visitor sees until you save an update.
+Size: about five working sessions. Steps 1 to 4 let you clear today's replies; 5 and 6 take you out of the loop.
+
+## What stays out
+
+- No organiser accounts or dashboards. The private link only sends things in.
+- No pictures taken from websites or made by AI. Pictures are shown as sent or not at all.
+- No prices, no automatic outreach.
+
+## Decisions this plan asks you to make
+
+- It reverses two earlier rules: photos only on featured race cards, and no organiser self-service. Approving the plan approves organiser pictures on any race, and a send-only private link.
+- It introduces publish first, undo later for organiser-sent material.
 
 ## Technical details
 
-- New private append-only table `organiser_updates` (event, received date, channel, organisation name, message excerpt, applied changes with before/after, reversed-at). Service-role only, no public or signed-in read; contact names and emails are optional and never leave the server.
-- New database function `apply_organiser_update` that, in one transaction: writes core field changes through the same checked path as `update_admin_event_checked`; records them in `event_reviewed_fields` so the existing `zz_protect_event_reviewed_fields` trigger defends them against imports; re-binds the reviewed occurrence and the affected `race_research_assertions.occurrence_snapshot` when the date moves; writes `event_edits`. A matching `reverse_organiser_update` restores the prior state.
-- `event_reviewed_fields.observation_id` currently must point at a research observation. Add a nullable `organiser_update_id`, require exactly one of the two, and adjust `event_review_conflicts` and the two protection triggers to accept either.
-- Race details reuse `race_research_assertions` / `race_research_fact_reviews`: add `origin` (`research` or `organiser_direct`) to `race_research_batches`; one batch per organiser update. No web page or quote is required for `organiser_direct`; the pasted message is the evidence.
-- Extend `src/lib/research-auto-review.ts` with rule version `auto:rule-v3`: `organiser_direct` facts auto-accept, supersede differing research facts for the same edition, and are never superseded by research; a later differing research fact becomes a "needs you" exception. `entries_status` and `course_map_url` stay excluded from public display.
-- New pure module `src/lib/organiser-update.ts` (field allowlist, precedence, edition binding, reply text) with tests; server functions in `src/lib/organiser-update.functions.ts` behind the existing admin session check; route `/admin/events/$id/organiser-update` plus a list of recent updates.
-- Public read: extend the existing accepted-facts reader in `src/lib/events.functions.ts` to return only a boolean and month for "confirmed by organiser"; no names, messages or contacts.
-- Pictures: a storage bucket for organiser media plus a private `event_media` table (event or series key, kind, file path, alt text, permission confirmed, organiser update id, edition date for course maps, removed-at). Uploads go through an admin-only server function that checks type and size and resizes; only rows with permission confirmed and not removed are readable publicly, through a narrow reader that returns file URL, kind and alt text only. `getEventImage` in `src/lib/event-images.ts` becomes a lookup over this data, with the Peninsula 13.1 photo moved across so there is one path. Race page and card reserve the picture's space so the page does not jump.
-- Tests: organiser value beats research; import cannot overwrite an organiser-supplied field; date move keeps accepted details; undo restores everything; prices and entry status are rejected; next edition does not inherit; a picture without the permission tick is never returned publicly; a poster is never returned publicly.
-- AGENTS.md: one rule recording that organiser-supplied changes go only through this path.
+- Tables (service-role only, no public or signed-in read): `organiser_packs` (event, channel, token id, sender, received at, raw text, status), `organiser_pack_items` (file path, kind, extracted text, decision, reason), `organiser_links` (hashed token, event, expiry, revoked), `event_media` (event or series key, kind, path, alt text, edition date, removed at). Private storage bucket for originals; a public one for approved, resized pictures only.
+- Reading: Lovable AI through `@lovable.dev/ai-gateway` (not yet installed; `LOVABLE_API_KEY` is present) with a strict JSON schema limited to an allowlist of fields. Server-side only. Every fact carries a quote; a pure checker confirms the quote occurs verbatim in the extracted text, otherwise the fact is dropped. Word files are converted to text on the server; picture text comes from the same model and is checked by pure rules for dates, years, prices and offer words.
+- Pure, tested module `src/lib/organiser-pack-rules.ts` decides publish / hold / never per item, with a rule version stored on every decision so a whole rule can be reversed, as in `research-auto-review.ts`.
+- Facts are written to `race_research_assertions` under a batch with new `origin = 'organiser_direct'`; auto-review gains `auto:rule-v3`: organiser facts accept, supersede differing research for the same edition, and are never superseded by research. New fields added to the allowlist and `RaceFactsBox`.
+- Core fields go through one database function that reuses the checked admin path, records `event_reviewed_fields` (new nullable `organiser_pack_id`; exactly one of it or `observation_id`), re-binds the occurrence on a date move, and writes `event_edits`. A matching reverse function. The two protection triggers and `event_review_conflicts` are adjusted to accept either source.
+- Website cross-check for date, venue and entry link reuses the bounded fetch helper pattern; a failed fetch means hold, never publish.
+- Public intake route `/u/$token` posts to a server route under `src/routes/api/public/`, with token check, file type and size limits, and the existing submission rate limiter. Tokens are stored hashed, expire, and can be revoked.
+- `getEventImage` becomes a lookup over `event_media`; the Peninsula 13.1 photo moves across. Pictures reserve their space on the page.
+- Emails use the existing managed sender and receipt adapter; a failed email never blocks publishing.
+- Tests, from the Baddow pack: advert date mismatch is rejected; a fact without a verbatim quote is dropped; a price is never published; an import cannot overwrite an organiser field; undo restores the page; an expired or revoked link is refused; held items are never readable publicly.
+- AGENTS.md: one rule that organiser-sent changes go only through this path.
 
 ## Optional ideas
 
-- A private outreach log (contacted, replied, updated) per organisation, so the January review can count real conversations.
-- A short "what changed" note on the race page.
-
-## Open question
-
-Showing organiser pictures on race pages goes beyond what was agreed before (photos on featured race cards only). Approving this plan approves photos, logos and course maps on any race whose organiser has sent them.
+- Pick up replies from a label in your mailbox automatically, if your mailbox can be connected.
+- Apply the same publish first, undo later approach to the other queues that wait on you (listing submissions, change reports, club claims).
