@@ -55,10 +55,12 @@ function DropBox() {
   const [sender, setSender] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [progress, setProgress] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
   const results = useMutation({ mutationFn: (term: string) => search({ data: { q: term } }) });
   const send = useMutation({
     mutationFn: async () => {
       if (!race) throw new Error("Choose the race first");
+      if (!files.length && note.trim().length < 20) throw new Error("Paste the organiser’s message (at least 20 characters), or add a file.");
       setProgress("Saving…");
       const { packId, itemIds } = await create({ data: { eventId: race.id, note, sender } });
       const ids = [...itemIds];
@@ -99,10 +101,11 @@ function DropBox() {
           {results.data && (results.data.length ? (
             <ul className="divide-y divide-border rounded-md border border-border">
               {results.data.map((r) => (
-                <li key={r.id}><button type="button" className="w-full px-3 py-2 text-left text-sm hover:bg-muted" onClick={() => setRace(r)}>{r.name} · {r.date_from ?? "date unknown"}{r.town ? ` · ${r.town}` : ""}</button></li>
+                <li key={r.id}><Button type="button" variant="ghost" className="w-full h-auto justify-start whitespace-normal px-3 py-2 text-left text-sm" onClick={() => { setRace(r); setSubmissionError(""); }}>{r.name} · {r.date_from ?? "date unknown"}{r.town ? ` · ${r.town}` : ""}</Button></li>
               ))}
             </ul>
           ) : <p className="text-sm text-muted-foreground">No race found.</p>)}
+          {results.error && <p role="alert" className="text-sm text-destructive">{results.error.message}</p>}
         </div>
       )}
       <div>
@@ -119,9 +122,15 @@ function DropBox() {
         {files.length > 0 && <p className="mt-1 text-xs text-muted-foreground">{files.map((f) => f.name).join(", ")}</p>}
       </div>
       <div className="flex items-center gap-3">
-        <Button onClick={() => send.mutate()} disabled={send.isPending || !race || (!files.length && note.trim().length < 20)}>Read and publish</Button>
+        <Button onClick={() => {
+          if (!race) { setSubmissionError("Choose the race from the search results first."); return; }
+          if (!files.length && note.trim().length < 20) { setSubmissionError("Paste the organiser’s message (at least 20 characters), or add a file."); return; }
+          setSubmissionError("");
+          send.mutate();
+        }} disabled={send.isPending}>Read and publish</Button>
         {progress && <p role="status" className="text-sm text-muted-foreground">{progress}</p>}
       </div>
+      {submissionError && <p role="alert" className="text-sm text-destructive">{submissionError}</p>}
       {send.error && <p role="alert" className="text-sm text-destructive">{send.error.message}</p>}
     </section>
   );
