@@ -5,6 +5,11 @@ describe("admin search", () => {
   it("a comma cannot add extra filters", () => {
     expect(sanitizeAdminSearch("x,status.eq.HIDDEN")).not.toMatch(/[,.]/);
   });
+  it("removes filter operators and preserves ordinary race searches", () => {
+    expect(sanitizeAdminSearch('x%,or(status.eq.HIDDEN),name.ilike.*')).toBe("x or status eq HIDDEN name ilike");
+    expect(sanitizeAdminSearch("Halstead & Essex Marathon")).toBe("Halstead & Essex Marathon");
+    expect(sanitizeAdminSearch("a".repeat(150))).toHaveLength(100);
+  });
 });
 
 describe("admin session", () => {

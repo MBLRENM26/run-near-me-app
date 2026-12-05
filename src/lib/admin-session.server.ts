@@ -48,9 +48,15 @@ export async function issueAdminSession(): Promise<void> {
 export async function clearAdminSession(): Promise<void> {
   // Revoke every session issued up to now, server-side.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await supabaseAdmin.from("admin_session_state")
-    .update({ not_before: new Date().toISOString(), updated_at: new Date().toISOString() })
-    .eq("id", 1);
+  const revokedAt = new Date().toISOString();
+  const { data, error } = await supabaseAdmin.from("admin_session_state")
+    .update({ not_before: revokedAt, updated_at: revokedAt })
+    .eq("id", 1)
+    .select("id")
+    .maybeSingle();
+  if (error || !data) {
+    throw new Error("Unable to sign out safely. Please try again.");
+  }
   const requestUrl = getRequestUrl();
   deleteCookie(COOKIE_NAME, {
     path: "/",
