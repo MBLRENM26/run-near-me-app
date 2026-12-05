@@ -2,7 +2,7 @@
 
 ## Athletic Dossier visual refresh (approved 5 Dec 2026)
 - [x] Create graphite R logo and social-card examples for Mike's review; checked actual 16/32/64px icon samples. Existing favicon and social assets unchanged.
-- [ ] Apply the selected logo to the favicon suite and social assets. Blocker: Mike's approval of the rendered example before replacement.
+- [x] Apply the approved graphite R logo to SVG/PNG/ICO favicons and the phone icon, plus the matching social card. Versioned icon links; existing event-specific share photos preserved. Preview only; publication remains separate.
 - [x] Finish the remaining public-page copy and directory treatment: runner information, contact/listing/claim/report forms, club details, distance/region/month/weekend/search and specialist/parkrun listings. Removed generic price ranges and unsupported turnaround promises; privacy terms and discovery/submission behaviour unchanged. Verified 66 desktop/phone page visits, real race/report navigation, FAQ and month filters; 22 regression tests passed. Preview only; no real submissions sent.
 - [x] Extend the copy check to About, For clubs, For organisers and the running-club directory, including shared About FAQs. Remove filler and guaranteed-traffic/self-service promises; make the filtered club count label accurate. No submission, permissions or data changes.
 - [x] Apply the approved Unslop copy pass to the homepage and shared race details: remove repetitive introductions, simplify location wording and use a neutral listing count. Preserve event facts, organiser quotations and the contact line; preview only.
