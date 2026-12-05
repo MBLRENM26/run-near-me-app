@@ -26,7 +26,7 @@ export function Header({ compactOnMobile = false }: { compactOnMobile?: boolean 
           aria-label="Running Events Near Me homepage"
         >
           <img
-            src="/renm-logo.svg?v=1"
+            src="/renm-logo.svg?v=2"
             alt="RENM"
             width={110}
             height={40}
