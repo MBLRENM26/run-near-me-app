@@ -20,7 +20,7 @@ Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
 - [ ] Reconcile older backlog entries with current evidence before treating them as unfinished work; recent Plausible/Bing traffic review is complete, but individual snippet/channel experiments need separate verification.
 
 ## Project review 24 Nov 2026 (docs/current/RENM-project-review-2026-11-24.md)
-- [x] Warning fixes: admin search escaping, sign-out revokes sessions server-side, public view runs as caller, linked-record indexes.
+- [x] Warning fixes: admin search escaping, sign-out revokes sessions server-side, linked-record indexes. Public-view caller permissions broke visitor reads; restored the safe owner projection with base-table access still denied on 5 Dec 2026.
 - [ ] Low-maintenance mode (2–4 h/week, data correctness only) until the January gate.
 - [ ] January 2027 gate: continue/narrow/stop on search visits (~1,100/mo now, target ~2,000), race click-throughs (~400/mo) and one real organiser/club conversation.
 - [ ] January gate: widget / calendar-feed pilot (embeddable club/race widget first, calendar feed second); no full pivot.
@@ -41,7 +41,7 @@ Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
 - [x] Add monthly host-club links from existing accepted verified relationships — tested and preview-checked (24 clubs in Nov 2026); needs publish.
 - [x] Scottish Athletics import (approved 26 Oct): three bounded page retries with 30-second timeouts; existing active Monday job moved to 05:30 UTC and read back. Retry code requires publish; no maintenance-window cause asserted.
 - [x] Publish pending changes — published 21 Oct: race facts box on live event pages, month-page layout, host-club links, IndexNow daily ping verified live
-- [x] Review flagged older security-definer view (now security_invoker, 24 Nov)
+- [x] Review flagged older security-definer view: restored the deliberate safe projection on 5 Dec 2026 after visitor permission errors; public fields only, base records remain private.
 - [ ] Homelab checker script — Mike's homelab; needs CHANGE_FEED_SECRET
 - [ ] Stage enrichment-agent results (dead sites, club-hosted races, verified organisers, course maps) slice by slice
 - [ ] Organiser TBC/Unknown review; Scottish club websites; 233 hidden records

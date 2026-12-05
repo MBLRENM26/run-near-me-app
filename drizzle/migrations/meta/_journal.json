@@ -57,6 +57,13 @@
       "when": 1796326326046,
       "tag": "0007_organiser_packs",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796487902761,
+      "tag": "0008_restore_safe_public_race_view",
+      "breakpoints": true
     }
   ]
 }
