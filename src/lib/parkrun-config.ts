@@ -4,7 +4,7 @@ export const ADULT_PARKRUN_CONFIG: ParkrunHubConfig = {
   variant: "adult",
   h1: "Parkrun Locations in the UK",
   intro:
-    "Free, weekly, timed 5K runs every Saturday morning. Browse every parkrun across the UK — find your local event and check its official page for the start time.",
+    "Free, weekly, timed 5K runs every Saturday morning. Find a local event and check its official page for the start time.",
   scheduleLine: "Every Saturday morning",
   siblingLink: { to: "/junior-parkrun-events", label: "Junior parkrun (2K)" },
   faqs: [
@@ -31,7 +31,7 @@ export const JUNIOR_PARKRUN_CONFIG: ParkrunHubConfig = {
   variant: "junior",
   h1: "Junior parkrun Locations in the UK",
   intro:
-    "Free, weekly, timed 2K runs for children aged 4–14, every Sunday morning. A friendly first running event for kids and a great Sunday morning out for the whole family.",
+    "Free, weekly, timed 2K runs for children aged 4–14, every Sunday morning.",
   scheduleLine: "Every Sunday morning",
   siblingLink: { to: "/parkrun-events", label: "Adult parkrun (5K)" },
   faqs: [

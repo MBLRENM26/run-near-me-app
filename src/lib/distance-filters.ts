@@ -31,7 +31,7 @@ export interface DistancePageConfig {
 
 function defaultMetaDesc(name: string) {
   return (total: number) =>
-    `Find ${total.toLocaleString()} upcoming ${name} across the UK in ${CURRENT_YEAR}. Browse by region, enter online or contact organisers directly.`;
+    `Find ${total.toLocaleString()} upcoming ${name} across the UK in ${CURRENT_YEAR}. Dates, locations and organiser links.`;
 }
 
 export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
@@ -42,7 +42,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
     shortName: "5K",
     h1: `5K Races in the UK ${CURRENT_YEAR}`,
     intro:
-      "5K is the most popular distance in UK running — perfect for first-timers and a regular fixture for seasoned racers chasing a PB.",
+      "5K races across the UK.",
     metaTitle: `5K Races in the UK ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: defaultMetaDesc("5K races"),
     includes: ["5k", "5 km", "5km"],
@@ -54,7 +54,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
       },
       {
         q: "How much does a 5K race cost to enter in the UK?",
-        a: "Entry fees for organised 5K races typically range from £8 to £20. Charity 5Ks may be free with a fundraising commitment, and parkrun is free every Saturday morning.",
+        a: "Check the official event website for current entry fees. Parkrun is free.",
       },
       {
         q: "What's a good 5K time for a beginner?",
@@ -62,7 +62,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
       },
       {
         q: "Where can I find a 5K race near me?",
-        a: "Use the homepage location finder to see 5K races within a chosen radius of your postcode. Every race shown links straight to the organiser or entry page.",
+        a: "Use the homepage location finder to see 5K races within a chosen radius of your postcode. Follow the organiser or entry link for current race information.",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
     shortName: "10K",
     h1: `10K Races in the UK ${CURRENT_YEAR}`,
     intro:
-      "10K is the bridge distance — long enough to feel like a real test, short enough to race often. UK 10Ks run all year on roads, parks and trails.",
+      "10K races on roads, parks and trails across the UK.",
     metaTitle: `10K Races in the UK ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: defaultMetaDesc("10K races"),
     includes: ["10k", "10 km", "10km"],
@@ -85,7 +85,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
       },
       {
         q: "How much does a 10K race cost in the UK?",
-        a: "Entry fees usually sit between £15 and £35. Bigger city events and chip-timed road 10Ks tend to be at the higher end; club-organised local races are cheaper.",
+        a: "Entry fees vary by event. Check the official event website for current prices.",
       },
       {
         q: "What's a good 10K time?",
@@ -104,7 +104,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
     shortName: "half marathon",
     h1: `Half Marathons in the UK ${CURRENT_YEAR}`,
     intro:
-      "13.1 miles — the most popular long-distance race in the UK. From flat road PB courses to scenic coastal and trail routes.",
+      "Half marathons cover 13.1 miles, on road and off-road courses.",
     metaTitle: `Half Marathons in the UK ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: defaultMetaDesc("half marathons"),
     includes: ["half marathon", "half-marathon", "halfmarathon"],
@@ -124,7 +124,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
       },
       {
         q: "How much does a UK half marathon cost?",
-        a: "Entry fees range from around £25 for small regional events up to £60+ for major city halves like the Great North Run or Royal Parks. Most fall in the £30 to £45 bracket.",
+        a: "Entry fees vary by event. Check the official event website for current prices.",
       },
     ],
   },
@@ -135,7 +135,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
     shortName: "marathon",
     h1: `Marathons in the UK ${CURRENT_YEAR}`,
     intro:
-      "26.2 miles — the iconic distance. From London and Manchester to scenic coastal and trail marathons across the UK.",
+      "Marathons cover 26.2 miles. Browse UK road, coastal and trail events.",
     metaTitle: `Marathons in the UK ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: defaultMetaDesc("marathons"),
     includes: ["marathon"],
@@ -155,7 +155,7 @@ export const DISTANCE_PAGES: Record<DistanceKey, DistancePageConfig> = {
       },
       {
         q: "How much does it cost to enter a UK marathon?",
-        a: "Entry fees range from around £45 for smaller regional marathons to £100+ for major events like London or Manchester. Most fall between £55 and £80.",
+        a: "Entry fees vary by event. Check the official event website for current prices.",
       },
     ],
   },

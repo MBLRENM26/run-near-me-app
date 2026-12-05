@@ -74,6 +74,7 @@ export const Route = createFileRoute("/parkrun-events/region/$region")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: canonical },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -100,7 +101,7 @@ function ParkrunRegionPage() {
             <ArrowLeft className="h-4 w-4" />
             Back to all parkruns
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             parkrun in {region.name}
           </h1>
           <p className="mt-2 text-muted-foreground">
@@ -114,13 +115,13 @@ function ParkrunRegionPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-16">
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {data.locations.map((l) => (
               <li key={l.id}>
                 <Link
                   to="/parkrun-events/$slug"
                   params={{ slug: l.slug }}
-                  className="block rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                  className="directory-link block py-3 text-sm text-foreground transition-colors"
                 >
                   {l.name}
                   <span className="ml-1 text-xs text-muted-foreground">

@@ -62,7 +62,7 @@ export function ParkrunHub({ cfg, data }: Props) {
             <ArrowLeft className="h-4 w-4" />
             Back to all events
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {cfg.h1}
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">{cfg.intro}</p>
@@ -73,8 +73,8 @@ export function ParkrunHub({ cfg, data }: Props) {
             locations · Free · {cfg.scheduleLine}
           </p>
 
-          <div className="mt-4 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 text-sm">
-            <span className="text-muted-foreground">Looking for the other one?</span>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+            <span className="text-muted-foreground">Also browse</span>
             <a href={cfg.siblingLink.to} className="font-medium text-primary hover:underline">
               {cfg.siblingLink.label} →
             </a>
@@ -108,7 +108,7 @@ export function ParkrunHub({ cfg, data }: Props) {
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
               {cfg.variant === "junior" ? "Junior parkrun" : "parkrun"} by region
             </h2>
-            <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid gap-x-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {REGIONS.map((region) => {
                 const c =
                   data.regionCounts.find((rc) => rc.regionSlug === region.slug)
@@ -119,7 +119,7 @@ export function ParkrunHub({ cfg, data }: Props) {
                   <a
                     key={region.slug}
                     href={href}
-                    className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                    className="directory-link group flex min-w-0 items-center justify-between gap-3 py-3 text-sm text-foreground transition-colors"
                   >
                     <span>
                       {region.name}
@@ -168,12 +168,12 @@ export function ParkrunHub({ cfg, data }: Props) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pb-16">
+        <section className="mx-auto max-w-6xl px-4 pb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Frequently asked questions
           </h2>
           <div className="mt-4">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full max-w-3xl">
               {cfg.faqs.map((f, i) => (
                 <AccordionItem key={i} value={`item-${i}`}>
                   <AccordionTrigger className="text-base font-medium">
@@ -225,6 +225,7 @@ export function buildParkrunHead(
       { property: "og:title", content: metaTitle },
       { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: canonical },
     ],
     links: [{ rel: "canonical", href: canonical }],

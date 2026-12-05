@@ -43,6 +43,11 @@ export const Route = createFileRoute("/running-clubs/$slug/claim")({
             : `Claim club — ${SITE_NAME}`,
         },
         { name: "robots", content: "noindex, nofollow" },
+        { name: "description", content: "Request a running-club listing claim. We review your role before approving the request." },
+        { property: "og:title", content: c ? `Claim ${c.name} — ${SITE_NAME}` : `Claim club — ${SITE_NAME}` },
+        { property: "og:description", content: "Request a running-club listing claim. We review your role before approving the request." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: canonical }],
     };
@@ -64,7 +69,7 @@ function FullShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <main className="flex-1 mx-auto max-w-2xl w-full px-4 py-8">
+      <main className="flex-1 mx-auto max-w-6xl w-full px-4 py-10">
         {children}
       </main>
       <Footer />
@@ -132,10 +137,10 @@ function ClaimPage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-2xl font-bold text-foreground">Claim {c.name}</h1>
+      <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">Claim {c.name}</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Submit a short request and we'll verify your role at the club before
-        approving the claim. Usually takes 1–2 working days.
+        approving the claim.
       </p>
 
       {state === "done" ? (
@@ -150,11 +155,11 @@ function ClaimPage() {
             params={{ slug: c.slug }}
             className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
           >
-            Back to {c.name} →
+            Back to {c.name}
           </Link>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={onSubmit} className="mt-6 max-w-2xl space-y-5 border-t border-border pt-6">
           <Field label="Your name" name="claimant_name" required maxLength={200} />
           <Field
             label="Your email"

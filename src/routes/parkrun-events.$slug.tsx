@@ -124,6 +124,7 @@ export const Route = createFileRoute("/parkrun-events/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: canonical },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -161,7 +162,7 @@ function ParkrunLocationPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="mx-auto max-w-3xl px-4 pt-10 pb-12">
+        <section className="mx-auto max-w-6xl px-4 pt-10 pb-12">
           <Link
             to={isJunior ? "/junior-parkrun-events" : "/parkrun-events"}
             className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -170,7 +171,7 @@ function ParkrunLocationPage() {
             Back to {isJunior ? "junior parkrun" : "all parkruns"}
           </Link>
 
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {p.name}
           </h1>
 
@@ -254,7 +255,7 @@ function ParkrunLocationPage() {
               <h2 className="text-xl font-semibold text-foreground mb-3">
                 Upcoming races near {locationLabel ?? p.name}
               </h2>
-              <ul className="divide-y divide-border rounded-xl border border-border">
+              <ul className="divide-y divide-border border-y border-border">
                 {p.nearbyRaces.map((r) => (
                   <li key={r.id} className="px-4 py-3">
                     <Link
@@ -282,7 +283,7 @@ function ParkrunLocationPage() {
 
 
           {regionName && p.regionSlug && (
-            <div className="mt-10 rounded-2xl border border-border bg-card p-6">
+            <div className="mt-10 border-t border-border pt-6">
               <h2 className="text-lg font-semibold text-foreground">
                 More running in {regionName}
               </h2>

@@ -77,7 +77,7 @@ export const Route = createFileRoute("/list-your-event")({
         {
           name: "description",
           content:
-            "Submit your running event for free. We review every listing and send a preview within 48 hours.",
+            "Submit a UK running event for free. Send the date, location and official website for review.",
         },
         ...(hasClaim
           ? [{ name: "robots", content: "noindex, follow" }]
@@ -86,9 +86,10 @@ export const Route = createFileRoute("/list-your-event")({
         {
           property: "og:description",
           content:
-            "Free to list. Submit your race and we'll send you a preview within 48 hours.",
+            "Submit a UK running event for free, with its date, location and official website.",
         },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: canonical },
       ],
       // Canonical always points at the bare URL — the claim variants
@@ -175,7 +176,7 @@ function ListYourEventPage() {
             "You've submitted a few times just now — please wait a few minutes before trying again.",
           );
         } else {
-          toast.error("Sorry, something went wrong. Please try again shortly.");
+          toast.error("Event not submitted. Please try again shortly.");
         }
         return;
       }
@@ -183,7 +184,7 @@ function ListYourEventPage() {
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      toast.error("Something went wrong. Please try again.");
+      toast.error("Event not submitted. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -193,24 +194,22 @@ function ListYourEventPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="mx-auto max-w-2xl px-4 pt-12 pb-16 sm:pt-16">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+        <section className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:pt-16">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">
             List your running event
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">
-            Free to list. We'll review your submission and send you a preview
-            within 48 hours.
+            Free to list. Send your race details for review.
           </p>
 
-          <div className="mt-8 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-card">
+          <div className="mt-8 max-w-2xl border-t border-border pt-6">
             {submitted ? (
               <div className="text-center py-8">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                   <CheckCircle2 className="h-6 w-6 text-primary" />
                 </div>
                 <p className="mt-4 text-lg font-medium text-foreground">
-                  Received. We'll send you a preview of your listing within 48
-                  hours.
+                  Event received. We'll review the details and contact you by email.
                 </p>
               </div>
             ) : (
@@ -260,7 +259,7 @@ function ListYourEventPage() {
 
                 <div className="space-y-2">
                   <Label htmlFor="website_url">
-                    Website / entry URL{" "}
+                    Event website or entry link{" "}
                     <span className="text-destructive">*</span>
                   </Label>
                   <div className="relative">

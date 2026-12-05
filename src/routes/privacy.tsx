@@ -15,6 +15,7 @@ export const Route = createFileRoute("/privacy")({
         { property: "og:title", content: "Privacy Policy — Running Events Near Me" },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: canonical },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -28,13 +29,13 @@ function PrivacyPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:pt-16">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+        <article className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:pt-16">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">Last updated: June 2026</p>
 
-          <div className="mt-8 space-y-6 text-foreground leading-relaxed">
+          <div className="mt-8 max-w-3xl space-y-6 border-t border-border pt-6 text-foreground leading-relaxed">
             <p>
               Running Events Near Me ("we", "us", "our") is operated by{" "}
               <strong>Hithe19 Consulting Limited</strong>, 12 High Street, Greenhithe,

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { NearYouBox } from "@/components/distance/NearYouBox";
 import { useEffect } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
@@ -96,7 +97,7 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
             Back to all events
           </Link>
 
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {cfg.h1}
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">{cfg.intro}</p>
@@ -114,7 +115,7 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
           )}
           {cfg.key === "half-marathon" && (
             <p className="mt-3 text-sm">
-              <Link to="/flat-half-marathons" className="text-primary hover:underline">See flat half marathons →</Link>
+              <Link to="/flat-half-marathons" className="h-auto px-0 text-primary hover:underline">See flat half marathons →</Link>
             </p>
           )}
           <div className="mt-6">
@@ -134,18 +135,18 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
               <span className="font-medium text-foreground">
                 {formatMonthLabelLong(month)}
               </span>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setMonth(undefined)}
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+                className="h-auto px-0 inline-flex items-center gap-1 text-primary hover:underline"
               >
                 <X className="h-3.5 w-3.5" />
                 clear
-              </button>
+              </Button>
             </p>
           )}
           {filtered.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 {month
                   ? `No ${cfg.shortName} races in ${formatMonthLabelLong(month)} yet`
@@ -153,15 +154,15 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {month ? (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => setMonth(undefined)}
-                    className="text-primary hover:underline"
+                    className="h-auto px-0 text-primary hover:underline"
                   >
                     Show all months
-                  </button>
+                  </Button>
                 ) : (
-                  "Check back soon — we add new listings every week."
+                  "Try another distance or region."
                 )}
               </p>
             </div>
@@ -204,7 +205,7 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
             <p className="mt-2 text-muted-foreground">
               Browse {cfg.shortName} races by UK region.
             </p>
-            <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid gap-x-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {REGIONS.map((region) => {
                 const c =
                   regionCounts.find((rc) => rc.region === region.name)
@@ -214,7 +215,7 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
                     key={region.slug}
                     to="/running-events/$slug/$distance"
                     params={{ slug: region.slug, distance: cfg.slug }}
-                    className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                    className="directory-link group flex min-w-0 items-center justify-between gap-3 py-3 text-sm text-foreground transition-colors"
                   >
                     <span>
                       {region.name}
@@ -232,12 +233,12 @@ export function DistancePage({ cfg, data }: DistancePageProps) {
           </section>
         )}
 
-        <section className="mx-auto max-w-3xl px-4 pb-16">
+        <section className="mx-auto max-w-6xl px-4 pb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Frequently asked questions
           </h2>
           <div className="mt-4">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full max-w-3xl">
               {cfg.faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`item-${i}`}>
                   <AccordionTrigger className="text-base font-medium">
@@ -323,6 +324,7 @@ export function buildDistanceHead(
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: canonical },
     ],
 

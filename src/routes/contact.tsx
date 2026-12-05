@@ -57,7 +57,7 @@ function ContactPage() {
       track("Form: Submission", { form: "contact" });
       setState("done");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Sorry, that didn't send.");
+      setError(err instanceof Error ? err.message : "Message not sent. Please try again.");
       setState("error");
     }
   };
@@ -66,10 +66,10 @@ function ContactPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <div className="mx-auto max-w-2xl px-4 pt-12 pb-16 sm:pt-16">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">Contact us</h1>
-          <p className="mt-3 text-muted-foreground">
-            Spotted a change, have news about a race, or want to update a listing? Let us know.
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:pt-16">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">Contact us</h1>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Send a race update, correction or question.
           </p>
 
           {state === "done" ? (
@@ -77,11 +77,11 @@ function ContactPage() {
               <h2 className="font-semibold text-foreground">Thanks — message received.</h2>
               <p className="mt-2 text-sm text-muted-foreground">We'll reply to the email you gave us.</p>
               <Link to="/" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
-                Back to races →
+                Back to races
               </Link>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="mt-8 space-y-4 rounded-lg border border-border bg-card p-6 shadow-sm">
+            <form onSubmit={onSubmit} className="mt-8 max-w-2xl space-y-5 border-t border-border pt-6">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Your name" name="name" required maxLength={200} />
                 <Field label="Your email" name="email" type="email" required maxLength={255} />

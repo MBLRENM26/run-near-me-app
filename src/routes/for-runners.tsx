@@ -9,35 +9,28 @@ const CFG: AudiencePageConfig = {
   slug: "for-runners",
   metaTitle: "For runners — Running Events Near Me",
   metaDescription:
-    "Find your next race with clear provenance, and distance, location and governance filters, plus a direct link to the organiser's own entry page.",
-  h1: "Find your next race, and know exactly what you're entering",
+    "Find UK running events by distance, date and location, with race details and links to organiser websites.",
+  h1: "For runners",
   intro: (
     <>
       <p>
-        Running looks like one tidy sport from the outside, but it's really a
-        loose federation of overlapping worlds — England Athletics permitted
-        club races, TRA-permitted trail ultras, Scottish and Welsh Athletics
-        leagues, parkrun, big-city commercial marathons, and hundreds of small
-        community events. We keep that structure visible instead of flattening
-        every race into a single feed.
+        Find running events across the UK, from local club races to marathons,
+        trail events and parkrun.
       </p>
       <p>
-        Every event on this site carries its governance (who permits it),
-        organiser type (club, commercial, community, charity), and race profile
-        (road, trail, multi-terrain, track). Filter by any of them, and "Enter
-        now" takes you straight to the organiser's own entry page or their
-        permitted entry platform.
+        Check the date, location and available race details, then follow the
+        organiser or entry link for current information.
       </p>
     </>
   ),
   valueBlocks: [
     {
-      title: "Clear provenance",
-      body: "Every listing shows who governs the race and who's organising it. If it's an England Athletics permitted club race, we say so; if it's a commercial event, we say so.",
+      title: "Race details",
+      body: "Permit, organiser and terrain information appears where it is available.",
     },
     {
-      title: "Filters that match how you actually think",
-      body: "Distance, terrain, region, month — and now governance and organiser type. Find \"TRA-permitted trail ultras in Wales in September\" in three clicks.",
+      title: "Dates and locations",
+      body: "Browse by distance, terrain, region or month, or search near your postcode.",
     },
     {
       title: "Straight to the organiser",
@@ -51,11 +44,11 @@ const CFG: AudiencePageConfig = {
   faqs: [
     {
       q: "Do I have to pay to use this site?",
-      a: "No. It's free to browse and free to enter races through the links.",
+      a: "Browsing is free. Race entry fees are set by the organiser.",
     },
     {
       q: 'Why do some events say "Visit organiser website" instead of "Enter now"?',
-      a: "Because we only surface a direct entry link when the organiser publishes one on their own site or a permitted entry platform. If we can only find a homepage, we point you there.",
+      a: 'A homepage link says "Visit organiser website". An event-specific link may say "Enter now"; check the destination for current entry availability.',
     },
     {
       q: "How up to date are the events?",

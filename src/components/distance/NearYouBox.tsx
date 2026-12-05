@@ -40,7 +40,7 @@ export function NearYouBox({ distanceKey, label }: { distanceKey: string; label:
   };
 
   return (
-    <form onSubmit={onSubmit} className="mt-5 max-w-md rounded-lg border border-border bg-card p-4">
+    <form onSubmit={onSubmit} className="mt-5 max-w-md border-y border-border py-4">
       <label htmlFor="near-you-postcode" className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <MapPin className="h-4 w-4 text-primary" />
         Find {label} near you

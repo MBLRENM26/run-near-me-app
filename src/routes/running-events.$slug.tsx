@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import { createFileRoute, Link, notFound, redirect, useRouter } from "@tanstack/react-router";
 import { trackRegionView } from "@/lib/analytics";
@@ -78,6 +79,7 @@ export const Route = createFileRoute("/running-events/$slug")({
           content: description,
         },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: canonical },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -156,7 +158,7 @@ function RegionPage({ events }: { events: EventCardData[] }) {
             Back to all events
           </Link>
 
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             Running events in {region.name}
           </h1>
           <p className="mt-2 text-muted-foreground">Browse upcoming races across {region.name}.</p>
@@ -188,35 +190,35 @@ function RegionPage({ events }: { events: EventCardData[] }) {
             <p className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
               Showing events in{" "}
               <span className="font-medium text-foreground">{formatMonthLabelLong(month)}</span>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setMonth(undefined)}
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+                className="h-auto px-0 inline-flex items-center gap-1 text-primary hover:underline"
               >
                 <X className="h-3.5 w-3.5" />
                 clear
-              </button>
+              </Button>
             </p>
           )}
           {events.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 No events listed yet for {region.name}
               </p>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 No events in {region.name} in {month ? formatMonthLabelLong(month) : "this month"}{" "}
                 yet
               </p>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setMonth(undefined)}
                 className="mt-3 text-sm text-primary hover:underline"
               >
                 Show all months
-              </button>
+              </Button>
             </div>
           ) : (
             <>
@@ -269,7 +271,7 @@ function RegionError({ error, reset }: { error: Error; reset: () => void }) {
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold text-foreground">Couldn't load events</h1>
         <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
-        <button
+        <Button variant="ghost"
           onClick={() => {
             router.invalidate();
             reset();
@@ -277,7 +279,7 @@ function RegionError({ error, reset }: { error: Error; reset: () => void }) {
           className="mt-6 inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >
           Try again
-        </button>
+        </Button>
       </div>
     </div>
   );

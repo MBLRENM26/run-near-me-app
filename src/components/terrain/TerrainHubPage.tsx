@@ -69,7 +69,7 @@ export function TerrainHubPage({ cfg, data }: Props) {
             <ArrowLeft className="h-4 w-4" />
             Back to all events
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {cfg.h1}
           </h1>
           <p className="mt-3 text-muted-foreground">
@@ -80,9 +80,9 @@ export function TerrainHubPage({ cfg, data }: Props) {
           </p>
         </section>
 
-        {/* Editorial intro — 150–250 words, hardcoded copy. */}
-        <section className="mx-auto max-w-3xl px-4 pb-6">
-          <div className="prose prose-sm sm:prose-base max-w-none text-foreground">
+        {/* Concise category definition before the fixtures. */}
+        <section className="mx-auto max-w-6xl px-4 pb-6">
+          <div className="max-w-2xl text-foreground">
             <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
               {cfg.copy.intro}
             </p>
@@ -91,7 +91,7 @@ export function TerrainHubPage({ cfg, data }: Props) {
 
         <section className="mx-auto max-w-6xl px-4 pb-16">
           {events.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 No {cfg.nounPlural} listed yet
               </p>
@@ -110,12 +110,12 @@ export function TerrainHubPage({ cfg, data }: Props) {
           )}
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pb-16">
+        <section className="mx-auto max-w-6xl px-4 pb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Frequently asked questions
           </h2>
           <div className="mt-4">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full max-w-3xl">
               {cfg.copy.faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`item-${i}`}>
                   <AccordionTrigger className="text-base font-medium">
@@ -180,6 +180,7 @@ export function buildTerrainHubHead(cfg: TerrainHubConfig, data: TerrainHubData)
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: canonical },
     ],
     links: [{ rel: "canonical", href: canonical }],

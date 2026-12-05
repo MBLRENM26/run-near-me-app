@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
 
 export const Route = createFileRoute("/events_/$slug/report")({
   loader: async ({ params }) => {
@@ -27,10 +29,14 @@ export const Route = createFileRoute("/events_/$slug/report")({
     meta: [
       {
         title: loaderData?.event
-          ? `Report a change — ${loaderData.event.name}`
-          : "Report a change",
+          ? `Report a change — ${loaderData.event.name} | Running Events Near Me`
+          : "Report a change — Running Events Near Me",
       },
       { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: loaderData?.event ? `Report a change — ${loaderData.event.name} | Running Events Near Me` : "Report a change — Running Events Near Me" },
+      { property: "og:description", content: "Send a correction for a running-event listing." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
@@ -49,7 +55,13 @@ export const Route = createFileRoute("/events_/$slug/report")({
       <h1 className="text-2xl font-bold">Event not found</h1>
     </div>
   ),
-  component: ReportChangePage,
+  component: () => (
+    <div className="min-h-screen flex flex-col bg-background">
+      <Header />
+      <main className="flex-1"><ReportChangePage /></main>
+      <Footer />
+    </div>
+  ),
 });
 
 const CHANGE_TYPES = [
@@ -105,7 +117,7 @@ function ReportChangePage() {
             "Too many submissions from this network — please try again shortly.",
           );
         } else {
-          toast.error("Sorry, something went wrong. Please try again shortly.");
+          toast.error("Report not sent. Please try again shortly.");
         }
         return;
       }
@@ -120,13 +132,13 @@ function ReportChangePage() {
   if (done) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12">
-        <h1 className="text-3xl font-bold text-foreground">Thanks — got it.</h1>
+        <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">Report received</h1>
         <p className="mt-3 text-muted-foreground">
           {done === "duplicate"
-            ? "You've already reported a change for this event. We're on it."
-            : "We'll review your report and update the listing shortly. No account or follow-up needed on your side."}
+            ? "You've already reported a change for this event."
+            : "We'll review your report before changing the listing."}
         </p>
-        <div className="mt-6 flex gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild>
             <Link to="/events/$slug" params={{ slug }}>
               Back to event
@@ -142,7 +154,7 @@ function ReportChangePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
       <div className="mb-6">
         <Link
           to="/events/$slug"
@@ -153,13 +165,13 @@ function ReportChangePage() {
         </Link>
       </div>
 
-      <h1 className="text-3xl font-bold text-foreground">Report a change</h1>
+      <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">Report a change</h1>
       <p className="mt-2 text-muted-foreground">
-        Spotted an error with this listing? Let us know and we'll update it.
-        Reports go straight to the admin queue — usually reviewed within 24 hours.
+        Send a correction with a link to the organiser's announcement, if available.
+        We'll review it before changing the listing.
       </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-5">
+      <form onSubmit={onSubmit} className="mt-8 max-w-2xl space-y-5 border-t border-border pt-6">
         <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm">
           <span className="text-muted-foreground">Reporting on:</span>{" "}
           <span className="font-medium text-foreground">{event.name}</span>

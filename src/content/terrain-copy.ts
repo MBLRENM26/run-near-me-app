@@ -4,17 +4,13 @@
 export type TerrainFaq = { q: string; a: string };
 
 export type TerrainCopy = {
-  intro: string; // 150–250 words
+  intro: string; // concise category definition
   faqs: TerrainFaq[];
 };
 
 export const ROAD_COPY: TerrainCopy = {
   intro:
-    "Road racing is the backbone of UK running — from parkrun 5Ks to the London Marathon, more UK runners race on tarmac than on any other surface. The infrastructure that supports it is the most developed of any discipline. Road races offer something trail and fell events can't always match: certified distances, chip-timed results, and the clear benchmark of a personal best.\n" +
-    "\n" +
-    "England Athletics (EA) is the governing body for road running in England, with equivalent bodies in Scotland (Scottish Athletics), Wales (Welsh Athletics), and Northern Ireland (Athletics NI). EA-affiliated events are registered, insured, and produce results that feed into the national rankings system. Course accuracy is certified by the Association of UK Course Measurers (AUKCM). A certified course has been precisely measured by a licensed measurer and is accurate to within 0.1%. If running a PB matters, look for the AUKCM mark.\n" +
-    "\n" +
-    "The calendar has two distinct peaks: spring marathon season (March–May), anchored by London but extending to dozens of regional marathons you'll find listed here; and the autumn road racing season (September–November), when shorter distances — 5K, 10K, half marathon — dominate the calendar. Road races don't carry the logistics burden of remote terrain, aid stations, or mandatory kit requirements and are a great way to get into the sport.",
+    "Road races take place on tarmac, from 5K to marathon distance. Check the event website for course measurement and timing details.",
   faqs: [
     {
       q: "What does an 'England Athletics affiliated' race mean?",
@@ -30,16 +26,14 @@ export const ROAD_COPY: TerrainCopy = {
     },
     {
       q: "Are road races suitable for complete beginners?",
-      a: "Yes absolutely — road races are the most accessible entry point into competitive running. Look for events at 5K distance here on runningeventsnearme.com and you're sure to find a fun, beginner-friendly race to join. The vast majority of road races at 5K and 10K are designed for a wide range of paces. Parkrun is an excellent free, timed first step if you just want to get out there at 9am on Saturday morning.",
+      a: "Suitability varies by event. Check the distance, cut-off time and organiser guidance. Parkrun is a free, timed option.",
     },
   ],
 };
 
 export const FELL_COPY: TerrainCopy = {
   intro:
-    "Fell racing is Britain's most elemental form of running. No marked route, no hand-holding, just a start line, the weather, a set of checkpoints on a map, and the mountain between you. Governed by the Fell Runners Association (FRA), fell races take place on open hillside, moorland, and mountain, with competitors finding their own line between summits. Distances typically range from a sharp three-mile dash up a single summit to twenty-plus mile epics across multiple tops, but the defining measure is always ascent — hundreds, sometimes thousands, of metres of climb packed into comparatively short distances.\n" +
-    "\n" +
-    "The Lake District is the heartland — Wasdale Head, Borrowdale and the Langdale classics — with Ben Nevis in Scotland and the Three Peaks Race in Yorkshire rounding out the canon. Races are categorised by terrain difficulty and length (A through C; Short through Long), and the FRA publishes mandatory kit lists that vary by course — map, compass, and emergency shelter are standard for mountain races. Most events welcome unaffiliated runners, though some club races require FRA membership. The season runs year-round, with summer favouring high mountain routes and winter bringing the muddier classics closer to valley bases.",
+    "Fell races take place on open hillside, moorland and mountain. Navigation may be required; check the race category and mandatory kit list before entering.",
   faqs: [
     {
       q: "Do I need to be a club member to enter a fell race?",
@@ -62,11 +56,7 @@ export const FELL_COPY: TerrainCopy = {
 
 export const MULTI_TERRAIN_COPY: TerrainCopy = {
   intro:
-    "Multi-terrain races occupy the space between road and off-road. A typical multi-terrain event moves through parks, fields, canal towpaths, and stretches of pavement within the same course. This makes them more accessible than technical trail races while offering more variety and challenge than a straight road 10K.\n" +
-    "\n" +
-    "The discipline doesn't have a single governing body in the way road (EA) and fell (FRA) racing do, which means race formats vary more widely. Some multi-terrain events use road-style chip timing and certified courses; others are more informal and adventure-race adjacent. Most welcome unaffiliated runners with minimal kit requirements.\n" +
-    "\n" +
-    "Multi-terrain running is genuinely year-round, but it peaks in autumn and winter when conditions make road-only training feel limited. It's also where many road runners make their first move off-tarmac — the surface variety demands different muscle engagement and rewards a more adaptable running style. For club runners, multi-terrain events often count toward county or regional points leagues. For individuals, they offer a practical way to build trail and fell running fitness without committing to technical mountain races or strict mandatory kit lists.",
+    "Multi-terrain races combine surfaces such as parks, fields, canal towpaths and pavement within the same course.",
   faqs: [
     {
       q: "What's the difference between multi-terrain and cross country?",
@@ -89,11 +79,7 @@ export const MULTI_TERRAIN_COPY: TerrainCopy = {
 
 export const TRAIL_COPY: TerrainCopy = {
   intro:
-    "Trail running is one of the UK's fastest-growing running disciplines — and the one with the widest possible spectrum. A 5K forest run and a 100-mile mountain ultra are both trail races. What they share: waymarked courses on off-road terrain, a direct connection to the outdoors, and a culture that tends to be more relaxed about finish times and more focused on the experience than road racing.\n" +
-    "\n" +
-    "In the UK, trail races are permitted and listed by the Trail Running Association (TRA), which sets standards for course accuracy, safety provision, and race organisation. TRA-permitted events carry insurance, have verified course information, and meet minimum safety requirements. That makes TRA permitting a useful filter when choosing an event. The terrain varies enormously: woodland single-track, bridleways, open moorland, coastal paths, and mountain routes all fall under the trail umbrella.\n" +
-    "\n" +
-    "The logistics of remote courses, aid stations, and safety teams adds real excitement and challenge. For longer distances (50K and above), mandatory kit lists are the norm: waterproof, map, emergency food, first aid. For shorter trail races, requirements are often minimal. The UK has a genuinely world-class trail race calendar, from the Lakes to Snowdonia to the South Downs — and thousands of smaller events that don't make the headlines but are excellent racing on every count. All found here on runningeventsnearme.com.",
+    "Trail races take place off-road, on woodland paths, bridleways, moorland, coastal paths and mountain routes. Check the distance, ascent, cut-off time and kit requirements.",
   faqs: [
     {
       q: "What does 'TRA permitted' mean?",

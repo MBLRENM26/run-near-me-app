@@ -44,7 +44,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "England Athletics permitted race",
     nounPlural: "England Athletics permitted races",
     intro:
-      "Races run under an England Athletics permit are officially sanctioned events — the organiser has agreed to national rules on measurement, insurance, safety and race conduct. Look for the permit when you want a well-run, competitive race that counts for national rankings and club competitions.",
+      "Races with an England Athletics permit. Organisers agree to national rules on measurement, insurance, safety and race conduct.",
     metaTitle: `England Athletics Permitted Races ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("England Athletics permitted races"),
     faqs: [
@@ -75,7 +75,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "TRA permitted trail race",
     nounPlural: "TRA permitted trail races",
     intro:
-      "The Trail Running Association (TRA) is the UK governing body for trail running. TRA-permitted races follow national rules on route marking, safety, kit and organiser standards — the mark of a well-organised off-road event.",
+      "Trail Running Association (TRA) permitted races follow national rules on route marking, safety, kit and organiser standards.",
     metaTitle: `TRA Permitted Trail Races ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("TRA permitted trail races"),
     faqs: [
@@ -106,7 +106,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "club-organised race",
     nounPlural: "club-organised races",
     intro:
-      "Races put on by local running clubs — the backbone of UK racing. Club-organised events tend to be well-priced, honest courses, volunteer-marshalled, and part of a bigger community. Perfect if you want a straightforward, no-frills race with the money going back into the sport.",
+      "Running events organised by local clubs.",
     metaTitle: `Club-Organised Races in the UK ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("club-organised races"),
     faqs: [
@@ -120,7 +120,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
       },
       {
         q: "Are club-organised races beginner friendly?",
-        a: "Very much so. Club races tend to be small, welcoming and low-key. You'll often see a mix of first-timers, club regulars and competitive runners on the same start line.",
+        a: "Suitability varies by race. Check the course, cut-off time and organiser guidance before entering.",
       },
       {
         q: "How do I find a running club near me?",
@@ -137,7 +137,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "Welsh Athletics permitted race",
     nounPlural: "Welsh Athletics permitted races",
     intro:
-      "Welsh Athletics is the national governing body for athletics in Wales. Races run under a Welsh Athletics permit are officially sanctioned — the organiser has agreed to national rules on measurement, insurance, safety and race conduct. Look for the permit when you want a well-run, competitive race that counts for national rankings and club competitions.",
+      "Races with a Welsh Athletics permit. Organisers agree to national rules on measurement, insurance, safety and race conduct.",
     metaTitle: `Welsh Athletics Permitted Races ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("Welsh Athletics permitted races"),
     faqs: [
@@ -168,7 +168,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "Athletics NI permitted race",
     nounPlural: "Athletics NI permitted races",
     intro:
-      "Athletics Northern Ireland (Athletics NI) is the national governing body for athletics in Northern Ireland. Races run under an Athletics NI permit are officially sanctioned — the organiser has agreed to national rules on measurement, insurance, safety and race conduct. Look for the permit when you want a well-run, competitive race that counts for national rankings and club competitions.",
+      "Races with an Athletics Northern Ireland permit. Organisers agree to national rules on measurement, insurance, safety and race conduct.",
     metaTitle: `Athletics Northern Ireland Permitted Races ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("Athletics NI permitted races"),
     faqs: [
@@ -199,7 +199,7 @@ export const TAXONOMY_PAGES: TaxonomyPageConfig[] = [
     noun: "Scottish Athletics permitted race",
     nounPlural: "Scottish Athletics permitted races",
     intro:
-      "scottishathletics is the national governing body for athletics in Scotland. Races run under a scottishathletics permit are officially sanctioned — the organiser has agreed to national rules on measurement, insurance, safety and race conduct. Look for the permit when you want a well-run, competitive race that counts for national rankings and club competitions.",
+      "Races with a Scottish Athletics permit. Organisers agree to national rules on measurement, insurance, safety and race conduct.",
     metaTitle: `Scottish Athletics Permitted Races ${CURRENT_YEAR} — Running Events Near Me`,
     metaDescription: metaDesc("Scottish Athletics permitted races"),
     faqs: [

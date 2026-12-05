@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, Outlet, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -103,6 +103,8 @@ export const Route = createFileRoute("/running-clubs/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: canonical },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: canonical }],
       scripts: [
@@ -144,14 +146,19 @@ export const Route = createFileRoute("/running-clubs/$slug")({
       </p>
     </FullShell>
   ),
-  component: ClubDetailPage,
+  component: ClubRoute,
 });
+
+function ClubRoute() {
+  const isClaim = useRouterState({ select: (state) => state.location.pathname.endsWith("/claim") });
+  return isClaim ? <Outlet /> : <ClubDetailPage />;
+}
 
 function FullShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <main className="flex-1 mx-auto max-w-3xl w-full px-4 py-8">
+      <main className="flex-1 mx-auto max-w-6xl w-full px-4 py-10">
         {children}
       </main>
       <Footer />
@@ -200,7 +207,7 @@ function ClubDetailPage() {
       </Breadcrumb>
 
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-foreground tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">
           {c.name}
         </h1>
         <p className="mt-1 text-muted-foreground flex items-center gap-1.5">
@@ -214,7 +221,7 @@ function ClubDetailPage() {
         )}
       </header>
 
-      <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+      <section className="space-y-4 border-y border-border py-6">
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
           <div>
             <dt className="text-muted-foreground">Affiliation</dt>
@@ -284,13 +291,13 @@ function ClubDetailPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               Races we’ve linked to this club. More may be listed on the club’s website.
             </p>
-            <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
+            <ul className="mt-3 divide-y divide-border border-y border-border">
               {races.map((race) => (
                 <li key={race.id}>
                   <Link
                     to="/events/$slug"
                     params={{ slug: race.slug }}
-                    className="block rounded-xl p-4 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    className="block py-4 hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <span className="font-medium text-primary">{race.name}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">
@@ -307,17 +314,17 @@ function ClubDetailPage() {
       {races && races.length > 0 && <EmbedCodeBox kind="club" slug={c.slug} label={`${c.name}'s upcoming races`} />}
 
       {!c.is_claimed && (
-        <aside className="mt-6 rounded-xl border border-border bg-muted/30 p-5">
+        <aside className="mt-8 border-t border-border pt-6">
           <h2 className="font-semibold text-foreground">Are you a club official?</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Claim your listing to update details and verify your club.
+            Send a claim request with any corrections. We review your role at the club before approving the claim.
           </p>
           <Link
             to="/running-clubs/$slug/claim"
             params={{ slug: c.slug }}
             className="mt-3 inline-flex items-center text-sm font-medium text-primary hover:underline"
           >
-            Claim this listing →
+            Claim this listing
           </Link>
         </aside>
       )}

@@ -38,7 +38,7 @@ export function WeekendPage({ which, data }: Props) {
   const { events, total, range } = data;
   const heading = which === "this" ? "Running Events This Weekend" : "Running Events Next Weekend";
   const otherHref = which === "this" ? "/running-events-next-weekend" : "/running-events-this-weekend";
-  const otherLabel = which === "this" ? "See next weekend →" : "← See this weekend";
+  const otherLabel = which === "this" ? "Next weekend" : "This weekend";
   const rangeLabel = formatWeekendRange(range);
 
   return (
@@ -54,7 +54,7 @@ export function WeekendPage({ which, data }: Props) {
             <ArrowLeft className="h-4 w-4" />
             Back to all events
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {heading}
           </h1>
           <p className="mt-3 text-muted-foreground">
@@ -75,7 +75,7 @@ export function WeekendPage({ which, data }: Props) {
 
         <section className="mx-auto max-w-6xl px-4 pb-16">
           {events.length === 0 ? (
-            <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 No races listed for {which === "this" ? "this" : "next"} weekend yet
               </p>
@@ -114,7 +114,7 @@ export function buildWeekendHead(which: WeekendWhich, data: WeekendPageData) {
   const sunDateShort = range.sunISO;
 
   const title = `Running Events ${weekendWord} — ${total} Races Across the UK | Entry & Info`;
-  const description = `Find ${total} running events happening ${which === "this" ? "this" : "next"} weekend near region/county or based on their location. Entry links, distances and venue details for races on ${friDateShort}–${sunDateShort}.`;
+  const description = `Browse ${total} UK running events ${which === "this" ? "this" : "next"} weekend, ${friDateShort}–${sunDateShort}. Dates, distances, locations and organiser links.`;
 
   const itemList = {
     "@context": "https://schema.org",
@@ -145,6 +145,7 @@ export function buildWeekendHead(which: WeekendWhich, data: WeekendPageData) {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:url", content: canonical },
     ],
     links: [{ rel: "canonical", href: canonical }],

@@ -58,6 +58,11 @@ export const Route = createFileRoute("/search")({
       meta: [
         { title },
         { name: "robots", content: "noindex, follow" },
+        { name: "description", content: "Search UK running events and clubs by name, town or postcode." },
+        { property: "og:title", content: title },
+        { property: "og:description", content: "Search UK running events and clubs by name, town or postcode." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },
@@ -150,8 +155,8 @@ function SearchPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="mx-auto max-w-3xl px-4 pt-10 pb-16">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        <section className="mx-auto max-w-6xl px-4 pt-10 pb-16">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-foreground">
             Search events
           </h1>
 
@@ -168,7 +173,7 @@ function SearchPage() {
           )}
 
           {!isPostcode && q && results.length === 0 && clubs.length === 0 && (
-            <div className="mt-10 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
+            <div className="mt-10 border-t border-border py-8">
               <p className="text-lg font-medium text-foreground">
                 No events or clubs match "{q}"
               </p>
@@ -176,7 +181,7 @@ function SearchPage() {
                 Try a different spelling, a town name, or browse by distance
                 or region from the homepage.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
+              <div className="mt-5 flex flex-wrap gap-2 text-sm">
                 <Link
                   to="/"
                   className="rounded-md border border-border bg-card px-3 py-1.5 font-medium text-foreground hover:border-primary"
@@ -207,10 +212,10 @@ function SearchPage() {
 
           {!isPostcode && q && results.length > 0 && (
             <section className="mt-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2 className="text-2xl font-semibold text-foreground">
                 Events ({results.length})
               </h2>
-              <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
+              <ul className="mt-3 divide-y divide-border border-y border-border">
                 {results.map((r, i) => {
                   const dateLabel = formatEventDate({
                     date_raw: null,
@@ -227,7 +232,7 @@ function SearchPage() {
                         onClick={() => trackClick(r.slug, i + 1)}
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
                       >
-                        <span className="flex items-center gap-2 font-medium text-foreground">
+                        <span className="flex flex-wrap items-center gap-2 font-medium text-foreground">
                           {r.name}
                           {r.is_past && (
                             <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
@@ -251,10 +256,10 @@ function SearchPage() {
 
           {!isPostcode && q && clubs.length > 0 && (
             <section className="mt-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2 className="text-2xl font-semibold text-foreground">
                 Running clubs ({clubs.length})
               </h2>
-              <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
+              <ul className="mt-3 divide-y divide-border border-y border-border">
                 {clubs.map((c, i) => {
                   const loc = [c.town, c.county].filter(Boolean).join(", ");
                   return (
@@ -269,7 +274,7 @@ function SearchPage() {
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
                       >
 
-                        <span className="flex items-center gap-2 font-medium text-foreground">
+                        <span className="flex flex-wrap items-center gap-2 font-medium text-foreground">
                           {c.name}
                           {c.is_claimed && (
                             <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-normal text-primary">

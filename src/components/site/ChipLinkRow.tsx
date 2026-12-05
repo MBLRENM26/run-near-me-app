@@ -29,7 +29,7 @@ export type Chip = LinkChip | DisabledChip;
 
 function chipClass({ active = false, disabled = false }: { active?: boolean; disabled?: boolean }) {
   return cn(
-    "inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+    "inline-flex items-center gap-1 rounded-md border px-3.5 py-2 text-sm transition-colors",
     active
       ? "border-primary bg-primary text-primary-foreground"
       : disabled

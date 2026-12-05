@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, ChevronRight, X } from "lucide-react";
@@ -122,7 +123,7 @@ export function RegionDistancePage({
             <ArrowLeft className="h-4 w-4" />
             All running events in {region.name}
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {h1}
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -131,13 +132,12 @@ export function RegionDistancePage({
                 <span className="font-medium text-foreground">
                   {total.toLocaleString()}
                 </span>{" "}
-                upcoming {noun} in {region.name}. Browse dates, entry fees and
-                links to enter.
+                upcoming {noun} in {region.name}.
               </>
             ) : (
               <>
                 We don't currently have any {noun} listed in {region.name}.
-                Check back soon — we add new listings every week.
+                Try another distance or region.
               </>
             )}
           </p>
@@ -159,13 +159,13 @@ export function RegionDistancePage({
               <ul className="mt-2 flex flex-wrap gap-2">
                 {monthCounts.map((m) => (
                   <li key={m.label}>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => setMonth(m.label as MonthKey)}
                       className="rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground hover:border-primary transition-colors"
                     >
                       {formatMonthLabelLong(m.label as MonthKey)} <span className="text-muted-foreground">· {m.count}</span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -177,18 +177,18 @@ export function RegionDistancePage({
               <span className="font-medium text-foreground">
                 {formatMonthLabelLong(month)}
               </span>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setMonth(undefined)}
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+                className="h-auto px-0 inline-flex items-center gap-1 text-primary hover:underline"
               >
                 <X className="h-3.5 w-3.5" />
                 clear
-              </button>
+              </Button>
             </p>
           )}
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
+            <div className="border-t border-border py-12">
               <p className="text-lg font-medium text-foreground">
                 {month
                   ? `No ${noun} in ${region.name} in ${formatMonthLabelLong(month)} yet`
@@ -197,15 +197,15 @@ export function RegionDistancePage({
               <p className="mt-1 text-sm text-muted-foreground">
                 {month ? "Try a different month or widen your search." : "Try expanding your search."}
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 {month && (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => setMonth(undefined)}
                     className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                   >
                     Show all months
-                  </button>
+                  </Button>
                 )}
                 <DistanceHomeLink cfg={cfg}>
                   See all {noun} in the UK
@@ -250,7 +250,7 @@ export function RegionDistancePage({
           <p className="mt-2 text-muted-foreground">
             Browse races by distance across {region.name}.
           </p>
-          <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3">
+          <div className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {DISTANCE_PAGE_LIST.filter((p) => p.key !== cfg.key).map((p) => {
               const c = otherDistanceCounts[p.key] ?? 0;
               return (
@@ -258,7 +258,7 @@ export function RegionDistancePage({
                   key={p.key}
                   to="/running-events/$slug/$distance"
                   params={{ slug: region.slug, distance: p.slug }}
-                  className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                  className="directory-link group flex min-w-0 items-center justify-between gap-3 py-3 text-sm text-foreground transition-colors"
                 >
                   <span>
                     {p.label} in {region.name}
@@ -282,13 +282,13 @@ export function RegionDistancePage({
           <p className="mt-2 text-muted-foreground">
             Find {noun} elsewhere in the UK.
           </p>
-          <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-6 grid gap-x-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {REGIONS.filter((r) => r.slug !== region.slug).map((r) => (
               <Link
                 key={r.slug}
                 to="/running-events/$slug/$distance"
                 params={{ slug: r.slug, distance: cfg.slug }}
-                className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                className="directory-link group flex min-w-0 items-center justify-between gap-3 py-3 text-sm text-foreground transition-colors"
               >
                 <span>{r.name}</span>
                 <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -306,12 +306,12 @@ export function RegionDistancePage({
           </p>
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pb-16">
+        <section className="mx-auto max-w-6xl px-4 pb-16">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Frequently asked questions
           </h2>
           <div className="mt-4">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion type="single" collapsible className="w-full max-w-3xl">
               {cfg.faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`item-${i}`}>
                   <AccordionTrigger className="text-base font-medium">
@@ -399,8 +399,8 @@ export function buildRegionDistanceHead({
   const title = `${heading} in ${region.name} ${CURRENT_YEAR} — Running Events Near Me`;
   const description =
     total > 0
-      ? `Find ${total.toLocaleString()} upcoming ${noun} in ${region.name} for ${CURRENT_YEAR}. Browse dates, entry fees and links to enter.`
-      : `Upcoming ${noun} in ${region.name}. Browse dates, entry fees and links to enter when new events are listed.`;
+      ? `Find ${total.toLocaleString()} upcoming ${noun} in ${region.name} for ${CURRENT_YEAR}. Dates, locations and organiser links.`
+      : `Upcoming ${noun} in ${region.name}. Browse dates, locations and organiser links when events are listed.`;
   const canonical = `${siteUrl}${canonicalPath}`;
   const thin = total < 3;
 
@@ -454,6 +454,7 @@ export function buildRegionDistanceHead({
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     { property: "og:url", content: canonical },
   ];
   if (thin) {

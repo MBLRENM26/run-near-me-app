@@ -92,7 +92,7 @@ export function MonthPage({ data, distanceKey }: Props) {
             <ArrowLeft className="h-4 w-4" />
             Back to all events
           </Link>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">
             {h1}
           </h1>
           <p className="mt-3 text-muted-foreground">
@@ -199,7 +199,7 @@ function MonthBody({
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 space-y-8">
       {summary && summary.total > 0 && (
-        <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
+        <div className="border-y border-border py-6 space-y-5">
           {summary.weekends.some((w) => w.saturdayCount + w.sundayCount > 0) && (
             <div>
               <h2 className="text-sm font-semibold text-foreground mb-2">Races by weekend</h2>
@@ -252,9 +252,9 @@ function MonthBody({
       )}
 
       {events.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
+        <div className="border-t border-border py-12">
           <p className="text-lg font-medium text-foreground">No {noun} listed for {monthLabel} yet</p>
-          <p className="mt-2 text-sm text-muted-foreground">We add new races every week — check back soon.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Try another month or browse by region.</p>
         </div>
       ) : shown.length === 0 ? (
         <p className="text-muted-foreground">No races match these filters.</p>
@@ -347,7 +347,7 @@ export function buildMonthHead(
     : `Running Events in ${monthLabel} — ${total} UK Races`;
   const description = cfg
     ? `Browse ${total} UK ${noun} in ${monthLabel}. Dates, locations, distances and direct entry links.`
-    : `Browse ${total} UK running events in ${monthLabel}. Dates, locations, distances and direct entry links to every race.`;
+    : `Browse ${total} UK running events in ${monthLabel}. Dates, locations, distances and organiser links.`;
 
   const itemList = {
     "@context": "https://schema.org",

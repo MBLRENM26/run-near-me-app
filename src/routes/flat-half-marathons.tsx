@@ -51,14 +51,14 @@ function FlatHalfPage() {
           <span aria-hidden>/</span>
           <span className="text-foreground">Flat</span>
         </nav>
-        <h1 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">Flat half marathons in the UK</h1>
+        <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-foreground">Flat half marathons in the UK</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           <span className="font-medium text-foreground">{events.length}</span> upcoming half marathons where the organiser describes the course as flat.
         </p>
         <NearYouBox distanceKey="half-marathon" label="half marathons" />
 
         {events.length === 0 ? (
-          <p className="mt-10 text-muted-foreground">No flat half marathons listed right now. Check back soon.</p>
+          <p className="mt-10 text-muted-foreground">No flat half marathons listed right now.</p>
         ) : (
           [...groups.entries()].map(([month, list]) => (
             <section key={month} className="mt-10">
@@ -66,7 +66,7 @@ function FlatHalfPage() {
                 {month ? formatMonthLabelLong(month as MonthKey) : "Date to be confirmed"}{" "}
                 <span className="text-sm font-normal text-muted-foreground">· {list.length}</span>
               </h2>
-              <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
+              <ul className="mt-3 divide-y divide-border border-y border-border">
                 {list.map((e) => (
                   <li key={e.id} className="p-4">
                     <Link to="/events/$slug" params={{ slug: e.slug }} className="font-medium text-foreground hover:text-primary">
