@@ -1,6 +1,7 @@
 # Roadmap (19 Oct 2026)
 
 ## Athletic Dossier visual refresh (approved 5 Dec 2026)
+- [x] Apply the approved Unslop copy pass to the homepage and shared race details: remove repetitive introductions, simplify location wording and use a neutral listing count. Preserve event facts, organiser quotations and the contact line; preview only.
 - [x] Apply the chosen direction to the homepage race finder, shared navigation, race cards, typography and race-details layout. Desktop/phone postcode search, real featured race navigation and Baddow details/media verified without browser errors; 30 existing regression tests passed. Presentation only; no race-data or ingestion changes.
 - [ ] Publish the visual refresh after Mike's preview review. Blocker: Mike's publication decision.
 

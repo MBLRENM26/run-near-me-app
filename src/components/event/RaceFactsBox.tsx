@@ -107,10 +107,9 @@ export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
   if (!badges.length && !groups.length) return null;
   return (
     <section className="mt-8 border-b border-border pb-6">
-      <p className="text-sm text-muted-foreground">What you need to know</p>
       <h2 className="mt-1 font-display text-3xl font-semibold text-foreground">Race details</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Look out for announcements about changes, updates or amendments to this event.
+        Check for event updates before travelling.
       </p>
 
       {badges.length > 0 && (

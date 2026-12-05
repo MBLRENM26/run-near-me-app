@@ -74,7 +74,7 @@ function CounterValue({ count }: { count: number }) {
         <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
       </span>
       <span className="font-semibold tabular-nums text-foreground">{formatted}</span>
-      <span>UK races live right now</span>
+      <span>UK races listed</span>
     </div>
   );
 }

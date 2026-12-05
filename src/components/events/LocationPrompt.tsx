@@ -189,7 +189,7 @@ export function LocationPrompt({ onLocate }: Props) {
           ) : (
             <MapPin className="h-4 w-4" />
           )}
-          Or use my current location
+          Use my current location
         </Button>
       </div>
     </div>

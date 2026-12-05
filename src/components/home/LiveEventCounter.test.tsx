@@ -29,14 +29,14 @@ describe("optional homepage race count", () => {
     const html = render(client());
     expect(html).toContain("Find your next race");
     expect(html).toContain("Search races");
-    expect(html).not.toContain("UK races live right now");
+    expect(html).not.toContain("UK races listed");
   });
   it("renders the page when the server explicitly reports unavailable", () => {
     const c = client();
     c.setQueryData(liveStatsQueryOptions.queryKey, null);
     const html = render(c);
     expect(html).toContain("Search races");
-    expect(html).not.toContain("UK races live right now");
+    expect(html).not.toContain("UK races listed");
   });
   it("keeps the page available after the initial count request rejects", async () => {
     const c = client();
@@ -51,7 +51,7 @@ describe("optional homepage race count", () => {
       .catch(() => {});
     const html = render(c);
     expect(html).toContain("Search races");
-    expect(html).not.toContain("UK races live right now");
+    expect(html).not.toContain("UK races listed");
   });
   it("keeps a previously verified count if a background refresh fails", async () => {
     const c = client();
@@ -74,8 +74,8 @@ describe("optional homepage race count", () => {
   it("hides malformed counts instead of throwing or showing a fake zero", () => {
     const c = client();
     c.setQueryData(liveStatsQueryOptions.queryKey, { activeEvents: "unknown" });
-    expect(render(c)).not.toContain("UK races live right now");
+    expect(render(c)).not.toContain("UK races listed");
     c.setQueryData(liveStatsQueryOptions.queryKey, { activeEvents: 0 });
-    expect(render(c)).toContain("UK races live right now");
+    expect(render(c)).toContain("UK races listed");
   });
 });

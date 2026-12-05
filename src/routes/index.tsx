@@ -305,7 +305,7 @@ function HomePage() {
             near you.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            5K to ultra. Road, trail and everything in between, across the UK.
+            Running events across the UK, from 5K to ultra.
           </p>
 
           <div className="mt-7 max-w-2xl">
@@ -362,7 +362,7 @@ function HomePage() {
             ) : visibleEvents.length === 0 ? (
               <div className="text-center py-16 rounded-2xl border border-dashed border-border bg-muted/30">
                 <p className="text-lg font-medium text-foreground">
-                  No events within {radius} miles
+                  No events found within {radius} miles
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Try widening your radius or changing the event type.
@@ -441,9 +441,6 @@ function HomePage() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-            <p className="mt-2 text-muted-foreground">
-              Dates, distances and the details for your next start line.
-            </p>
             <div className="mt-6 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {upcomingEvents.map((e) => (
                 <EventCard
@@ -474,9 +471,6 @@ function HomePage() {
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Browse by region
           </h2>
-          <p className="mt-2 text-muted-foreground">
-            Explore running events across the UK by region.
-          </p>
           <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             {REGIONS.map((region) => (
               <Link
