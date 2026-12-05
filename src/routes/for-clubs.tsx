@@ -9,36 +9,33 @@ const CFG: AudiencePageConfig = {
   slug: "for-clubs",
   metaTitle: "For running clubs — Running Events Near Me",
   metaDescription:
-    "Free club listing, member-facing race feeds, and a claim process to keep your page accurate. Built to help runners find your club and your races.",
+    "Free running club listings, links to club websites and confirmed club-organised races. Find your page or request a correction.",
   h1: "Help local runners find your club and your races",
   intro: (
     <>
       <p>
-        There are ~1,700 affiliated running clubs in the UK across England
-        Athletics, Scottish Athletics, Welsh Athletics and Athletics NI. Most
-        have a website that a new runner will never find on Google. This site
-        indexes clubs by town, county and region so runners searching for
-        "running clubs near [town]" land on your page — for free.
+        Browse affiliated running clubs by town, county and region, with links
+        to club websites. Listings are free. Search visibility varies; a listing
+        doesn't guarantee visitors or new members.
       </p>
       <p>
-        If your club also organises races, those races link back to your club
-        page, so a runner who enters your 10K can find out you have a
-        Tuesday-night session too.
+        Where we've confirmed that your club organises a race, we link the race
+        and club pages so runners can find both.
       </p>
     </>
   ),
   valueBlocks: [
     {
       title: "Free listing, no signup",
-      body: "Every affiliated club in the UK has (or will have) a page. No paywall, no upsell.",
+      body: "Club listings are free to browse, with no account needed. If your club is missing, you can request a listing.",
     },
     {
       title: "Claim your page",
-      body: "If you're a committee member, claim your club page to update contact details, session times, and links. We verify claims manually.",
+      body: "Club officials can send a claim request with corrections to contact details, session times and links. We check your role before approving a claim; this isn't a self-service editing account.",
     },
     {
-      title: "Race → club backlinks",
-      body: "When we know a race is organised by your club, the event page links to your club page. Free traffic from runners actively searching for events.",
+      title: "Links between races and clubs",
+      body: "When we've confirmed that your club organises a race, the event page links to your club page.",
     },
   ],
   ctas: [
@@ -52,7 +49,7 @@ const CFG: AudiencePageConfig = {
     },
     {
       q: "How do I claim my club page?",
-      a: 'Find your club, click "Claim this page," and complete the form. We\'ll verify with a committee member before granting edit access.',
+      a: 'Find your club, select "Claim this listing," and complete the form. Include any corrections you want us to make. We verify claims manually.',
     },
     {
       q: "My club isn't listed. Can you add it?",

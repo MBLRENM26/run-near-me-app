@@ -142,6 +142,7 @@ export function buildAudienceHead(cfg: AudiencePageConfig) {
       { property: "og:title", content: cfg.metaTitle },
       { property: "og:description", content: cfg.metaDescription },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: canonical },
     ],
     links: [{ rel: "canonical", href: canonical }],

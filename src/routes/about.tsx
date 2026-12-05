@@ -14,7 +14,7 @@ export const Route = createFileRoute("/about")({
   head: () => {
     const canonical = `${SITE_URL}/about`;
     const description =
-      "Running Events Near Me is a free UK race directory — 5Ks to ultras, road to trail, parkrun to multi-terrain. Searchable by postcode, region and distance. No account. No sign-up.";
+      "Running Events Near Me is a free UK race directory. Find events from 5K to ultra by postcode, region and distance, without an account.";
 
     const faqLd = {
       "@context": "https://schema.org",
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/about")({
         { property: "og:title", content: "About — Running Events Near Me" },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
         { property: "og:url", content: canonical },
       ],
       links: [{ rel: "canonical", href: canonical }],
@@ -63,8 +64,8 @@ function AboutPage() {
             </h2>
             <p className="mt-3 text-muted-foreground leading-relaxed">
               Running Events Near Me is a free UK race directory. 5Ks to ultras,
-              road to trail, parkrun to multi-terrain — searchable by postcode,
-              region, and distance. No account. No sign-up. Just races.
+              road, trail, parkrun and multi-terrain events — searchable by
+              postcode, region and distance. You don't need an account to browse.
             </p>
           </section>
 
@@ -73,10 +74,9 @@ function AboutPage() {
               Why it exists
             </h2>
             <p className="mt-3 text-muted-foreground leading-relaxed">
-              Finding a race near you shouldn't take longer than running one.
-              Race listings in the UK are scattered across governing body
-              portals, club websites, and Facebook groups nobody checks. This is
-              the place that pulls it all together.
+              UK race information is spread across event calendars, club
+              websites and social media. We bring listings together so you can
+              find local events and follow the link to the organiser or entry page.
             </p>
           </section>
 
@@ -85,12 +85,10 @@ function AboutPage() {
               How the data works
             </h2>
             <p className="mt-3 text-muted-foreground leading-relaxed">
-              Events are sourced from England Athletics, Scottish Athletics,
-              Welsh Athletics, Athletics NI, individual research and organiser
-              submissions. Every listing links directly to the official
-              organiser page (or booking page if no website), for entries,
-              pricing, and the details that change. We don't publish prices.
-              Things move. Check the source before you travel.
+              Listings come from public event calendars, research and organiser
+              submissions. Where a suitable link is available, we point you to
+              the official event or entry page for current details and pricing.
+              We don't publish entry prices. Check the official page before travelling.
             </p>
           </section>
 
@@ -99,7 +97,7 @@ function AboutPage() {
               Got a race that isn't listed? Running a club?
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Both are free. Both link back to you — not to us.
+              Event and club listings are free, with links to your website where available.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
@@ -112,7 +110,7 @@ function AboutPage() {
                 to="/running-clubs"
                 className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
-                Claim your club
+                Find your club
               </Link>
             </div>
           </section>

@@ -73,6 +73,8 @@ export const Route = createFileRoute("/running-clubs/")({
             "Find affiliated running clubs across the UK by region.",
         },
         { property: "og:url", content: canonical },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: canonical }],
       scripts: [
@@ -159,7 +161,7 @@ function ClubsIndexPage() {
           Running clubs near me
         </h1>
         <p className="mt-2 text-muted-foreground">
-          {total.toLocaleString()} affiliated clubs across the UK.
+          {total.toLocaleString()} affiliated clubs {region ? `in ${region}` : "across the UK"}.
         </p>
       </header>
 

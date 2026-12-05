@@ -11,7 +11,7 @@ export const SITE_FAQS: SiteFaq[] = [
   {
     id: "what-is-renm",
     q: "What is Running Events Near Me?",
-    a: "Running Events Near Me is an independent race discovery website that helps runners find running events by location, distance and event type. We want our users to find a variety of interesting and local events to enter as well as the larger events. Planning a trip away? Use Running Events Near Me to plan and find your next race!",
+    a: "Running Events Near Me is an independent directory of UK running events. Find local and larger races by location, distance and event type, including events near places you're visiting.",
   },
   {
     id: "organiser",
@@ -33,7 +33,7 @@ export const SITE_FAQS: SiteFaq[] = [
   {
     id: "missing",
     q: "Why is some race information missing?",
-    a: "Some races publish limited information or use entry pages that are hard to verify. We only publish trusted verified information for our users. When we are uncertain of data, we prefer to leave it out than publish it incorrectly.",
+    a: "Some races publish limited information or use entry pages that are hard to verify. If we can't confirm a detail, we leave it out rather than guess.",
   },
   {
     id: "update",

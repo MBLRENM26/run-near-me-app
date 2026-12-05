@@ -9,34 +9,31 @@ const CFG: AudiencePageConfig = {
   slug: "for-organisers",
   metaTitle: "For race organisers — Running Events Near Me",
   metaDescription:
-    "Free listing for permitted and community races. Structured submission, governance visibility, and a direct link to your entry page.",
+    "Free listings for permitted and community races, with event details and a link to your official website or entry page.",
   h1: "List your race in front of runners searching for it",
   intro: (
     <>
       <p>
-        Runners search for the race they want, not the platform selling it.
-        When someone searches "trail marathon Peak District October," we want
-        your race to be the answer. The standard listing is free — we link
-        straight to your entry page or your own site, and show your race's
-        governance (EA / SA / WA / NI / TRA permit) as a trust signal for
-        runners filtering by permitted races. We're also building out
-        partnership and featured-placement options for organisers who want
-        extra reach.
+        The standard listing is free, with your race's date, distances,
+        location and a link to your official website or entry page. Where
+        permit information is available, runners can see it alongside the
+        listing. Optional partnership and featured-placement options are in
+        development.
       </p>
     </>
   ),
   valueBlocks: [
     {
       title: "Free standard listing",
-      body: "Every race gets a fair, structured listing linking directly to your entry page or website — at no cost, permanently.",
+      body: "The standard listing links to your entry page or website and is free, permanently.",
     },
     {
-      title: "Governance visible",
-      body: "If your race is permitted (EA / SA / WA / NI / TRA), we tag it. Runners filter for permitted races; you get found.",
+      title: "Permit information",
+      body: "Where available, we show the race's governing body and permit information so runners can include it in their search.",
     },
     {
       title: "Structured submission",
-      body: "The submission form captures name, date, distances, location, entry URL and governance in one go. No back-and-forth email chain.",
+      body: "Send the race name, date, distances, location and website through the submission form. We may contact you if something needs checking.",
     },
   ],
   ctas: [
@@ -53,7 +50,7 @@ const CFG: AudiencePageConfig = {
     },
     {
       q: "Can I edit my listing after it's published?",
-      a: "Yes — email us or resubmit and we'll update the page. A self-serve organiser claim flow (like the club claim) is on the roadmap.",
+      a: "Yes — contact us or resubmit with the corrections and we'll update the page. You don't need an organiser account.",
     },
   ],
 };
