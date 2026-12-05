@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { parseEmbedKind, parseEmbedTheme, renderEmbedHtml, type EmbedRace } from "@/lib/embed";
 
 const SLUG = /^[a-z0-9-]{1,120}$/;
+const ORGANISATION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function fmt(d: string | null, raw: string | null, est: boolean | null): string {
   if (d && !est) return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -17,10 +18,21 @@ export const Route = createFileRoute("/api/public/embed/$kind/$slug")({
         const theme = parseEmbedTheme(new URL(request.url).searchParams.get("theme"));
         const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
         let heading = "Upcoming races";
-        let morePath = "/";
+        let morePath: string | undefined;
         let races: EmbedRace[] = [];
 
-        if (kind === "club") {
+        if (kind === "organiser") {
+          if (!ORGANISATION_ID.test(params.slug)) return new Response("Not found", { status: 404 });
+          try {
+            const { loadOrganiserWidget } = await import("@/lib/organiser-races.server");
+            const widget = await loadOrganiserWidget(params.slug);
+            if (!widget) return new Response("Not found", { status: 404 });
+            heading = `Upcoming races by ${widget.name}`;
+            races = widget.races;
+          } catch {
+            return new Response("Races temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+          }
+        } else if (kind === "club") {
           const { data: club } = await db.from("public_clubs").select("id, name, slug").eq("slug", params.slug).eq("status", "ACTIVE").maybeSingle();
           if (!club?.id) return new Response("Not found", { status: 404 });
           const { loadClubRaces } = await import("@/lib/club-races.server");
@@ -46,7 +58,7 @@ export const Route = createFileRoute("/api/public/embed/$kind/$slug")({
             .map((r) => ({ slug: r.slug as string, name: r.name, when: fmt(r.sort_date, r.date_raw, r.date_is_estimated), town: r.town, distances: r.distances }));
         }
 
-        return new Response(renderEmbedHtml({ kind, slug: params.slug, heading, races, theme, morePath }), {
+        return new Response(renderEmbedHtml({ kind, slug: params.slug, heading, races, theme, ...(morePath ? { morePath } : {}) }), {
           headers: {
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=3600, s-maxage=3600",

@@ -1,5 +1,9 @@
 # Roadmap (19 Oct 2026)
 
+## Own-race organiser widget (approved 5 Dec 2026)
+- [x] Add organiser-only embeds using approved identities and accepted verified organising links; public confirmed-future UK race fields only, light/dark themes and tracked hand-offs. 18 tests passed; real Great Bentley output and race-page hand-off checked on desktop/phone, invalid/candidate identities return 404. Preview only; no data/schema changes or payment work.
+- [ ] Pilot with a named organiser or club with more than two races. Blocker: no approved identity currently has three accepted verified upcoming races; ownership must be verified rather than inferred. Publication and installation on another site remain separate.
+
 ## Athletic Dossier visual refresh (approved 5 Dec 2026)
 - [x] Remove the red pip from the header and social-card wordmarks; retain the red corner on standalone icons. Preview refinement; publication remains separate.
 - [x] Correct the public header and social card: the approved R supplies the first letter of RENM, joined directly to ENM rather than duplicated beside the name. Desktop/phone navigation preserved; needs another publish after Mike's reported 5 Dec publication.

@@ -15,6 +15,10 @@ describe("embed", () => {
   it("rejects unknown kinds", () => {
     expect(parseEmbedKind("organiser-portal")).toBeNull();
   });
+  it("accepts organiser portfolios and tags their hand-offs separately", () => {
+    expect(parseEmbedKind("organiser")).toBe("organiser");
+    expect(new URL(withEmbedUtm("/events/race", "organiser", "org")).searchParams.get("utm_campaign")).toBe("organiser-org");
+  });
   it("caps races and escapes names", () => {
     const races = Array.from({ length: 15 }, (_, i) => ({ slug: `r${i}`, name: `<b>R${i}</b>`, when: "1 Jan", town: null, distances: null }));
     const html = renderEmbedHtml({ kind: "county", slug: "kent", heading: "Kent", races, theme: "light", morePath: "/running-events-in/kent" });
