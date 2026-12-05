@@ -1,5 +1,9 @@
 # Roadmap (19 Oct 2026)
 
+## Athletic Dossier visual refresh (approved 5 Dec 2026)
+- [x] Apply the chosen direction to the homepage race finder, shared navigation, race cards, typography and race-details layout. Desktop/phone postcode search, real featured race navigation and Baddow details/media verified without browser errors; 30 existing regression tests passed. Presentation only; no race-data or ingestion changes.
+- [ ] Publish the visual refresh after Mike's preview review. Blocker: Mike's publication decision.
+
 ## Organiser updates that publish themselves (approved 3 Dec 2026)
 Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
 - [x] 1. Private storage for packs and pictures; publish/undo action; later research cannot override organiser details; 15 rule tests. Not done: applying date/venue/entry-link changes (currently always held), carrying logo/photos to next year's edition, moving the Peninsula photo across

@@ -9,28 +9,18 @@ import { Footer } from "@/components/site/Footer";
 import { REGIONS } from "@/lib/regions";
 import { CITIES } from "@/lib/cities";
 import { ChipLinkRow, type Chip } from "@/components/site/ChipLinkRow";
-import { ChevronRight } from "lucide-react";
-import {
-  LocationPrompt,
-  type Coords,
-} from "@/components/events/LocationPrompt";
+import { ChevronRight, ArrowUpRight } from "lucide-react";
+import { LocationPrompt, type Coords } from "@/components/events/LocationPrompt";
 import { FilterBar, type Radius } from "@/components/events/FilterBar";
 import { TaxonomyFilters } from "@/components/events/TaxonomyFilters";
-import {
-  EventCard,
-  isParkrunEvent,
-  type EventCardData,
-} from "@/components/events/EventCard";
+import { EventCard, isParkrunEvent, type EventCardData } from "@/components/events/EventCard";
 import { Toaster } from "@/components/ui/sonner";
 import { matchesEventType, type EventType } from "@/lib/distance";
 import { MapPin } from "lucide-react";
 import { DistanceNav } from "@/components/distance/DistanceNav";
 import { hasDiscoverableLink } from "@/lib/link-trust";
 import { DISCOVERY_EVENT_COLUMNS, UK_BOUNDS_OR_NULL } from "@/lib/events-query";
-import {
-  LiveEventCounter,
-  liveStatsQueryOptions,
-} from "@/components/home/LiveEventCounter";
+import { LiveEventCounter, liveStatsQueryOptions } from "@/components/home/LiveEventCounter";
 
 type HomeSearch = {
   lat?: number;
@@ -57,8 +47,18 @@ const VALID_TYPES: readonly EventType[] = [
 // the ≥10-event threshold. Kept static (no per-request count fetch) so the
 // homepage stays cheap to SSR.
 const CITY_STRIP: string[] = [
-  "london", "manchester", "birmingham", "leeds", "liverpool", "sheffield",
-  "bristol", "newcastle", "edinburgh", "glasgow", "cardiff", "nottingham",
+  "london",
+  "manchester",
+  "birmingham",
+  "leeds",
+  "liverpool",
+  "sheffield",
+  "bristol",
+  "newcastle",
+  "edinburgh",
+  "glasgow",
+  "cardiff",
+  "nottingham",
 ];
 
 export const Route = createFileRoute("/")({
@@ -168,16 +168,18 @@ function HomePage() {
       to: ".",
       search: { ...search, lat: c.lat, lng: c.lng, label: c.label },
     });
-  const setRadius = (r: Radius) =>
-    navigate({ to: ".", search: { ...search, radius: r } });
-  const setEventType = (t: EventType) =>
-    navigate({ to: ".", search: { ...search, type: t } });
+  const setRadius = (r: Radius) => navigate({ to: ".", search: { ...search, radius: r } });
+  const setEventType = (t: EventType) => navigate({ to: ".", search: { ...search, type: t } });
   const setGovernance = (v: string | null) =>
     navigate({ to: ".", search: { ...search, gov: v ?? undefined } });
   const setRaceProfile = (v: string | null) =>
     navigate({ to: ".", search: { ...search, profile: v ?? undefined } });
 
-  const { data: nearbyEvents, isLoading, error: nearbyError } = useQuery({
+  const {
+    data: nearbyEvents,
+    isLoading,
+    error: nearbyError,
+  } = useQuery({
     queryKey: ["events", "nearby", coords?.lat, coords?.lng, radius],
     enabled: !!coords,
     queryFn: async () => {
@@ -192,9 +194,14 @@ function HomePage() {
         throw error;
       }
       return hydrateReviewedOccurrences(data ?? [], async (ids) => {
-        const result = await supabase.from("events_public_v1").select("id, sort_date").in("id", ids);
+        const result = await supabase
+          .from("events_public_v1")
+          .select("id, sort_date")
+          .in("id", ids);
         if (result.error) return []; // no review admission on failed verification
-        return (result.data ?? []).filter((r): r is { id: string; sort_date: string | null } => !!r.id);
+        return (result.data ?? []).filter(
+          (r): r is { id: string; sort_date: string | null } => !!r.id,
+        );
       });
     },
   });
@@ -203,12 +210,8 @@ function HomePage() {
     queryKey: ["events", "upcoming", "quality-v1"],
     queryFn: async () => {
       const now = new Date();
-      const from = new Date(now.getTime() + 30 * 86400000)
-        .toISOString()
-        .slice(0, 10);
-      const to = new Date(now.getTime() + 120 * 86400000)
-        .toISOString()
-        .slice(0, 10);
+      const from = new Date(now.getTime() + 30 * 86400000).toISOString().slice(0, 10);
+      const to = new Date(now.getTime() + 120 * 86400000).toISOString().slice(0, 10);
       const { data, error } = await supabase
         .from("events_public_v1")
         .select(DISCOVERY_EVENT_COLUMNS)
@@ -293,28 +296,30 @@ function HomePage() {
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
 
-      <main className="flex-1">
+      <main className="home-directory flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-3xl px-4 pt-12 pb-8 sm:pt-20 sm:pb-12 text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-            Find running events near you
+        <section className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:pb-10 sm:pt-14">
+          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-none text-foreground sm:text-7xl">
+            Running events
+            <br />
+            near you.
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Discover 5Ks, 10Ks, half marathons and more across the UK — sorted
-            by distance from you.
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            5K to ultra. Road, trail and everything in between, across the UK.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-7 max-w-2xl">
             <LocationPrompt onLocate={setCoords} />
+          </div>
+          <div className="mt-3">
+            <DistanceNav />
           </div>
 
           {coords?.label ? (
             <p className="mt-4 text-sm text-muted-foreground inline-flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-primary" />
               Showing events near{" "}
-              <span className="font-medium text-foreground">
-                {coords.label}
-              </span>
+              <span className="font-medium text-foreground">{coords.label}</span>
             </p>
           ) : (
             <div className="mt-6">
@@ -344,9 +349,7 @@ function HomePage() {
             </div>
 
             {isLoading ? (
-              <p className="text-center text-muted-foreground py-12">
-                Loading events…
-              </p>
+              <p className="text-center text-muted-foreground py-12">Loading events…</p>
             ) : nearbyError ? (
               <div className="text-center py-16 rounded-2xl border border-dashed border-destructive/40 bg-destructive/5">
                 <p className="text-lg font-medium text-foreground">
@@ -366,7 +369,8 @@ function HomePage() {
                 </p>
                 {coords && (
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Searching near {coords.label ?? "your location"} ({coords.lat.toFixed(2)}, {coords.lng.toFixed(2)})
+                    Searching near {coords.label ?? "your location"} ({coords.lat.toFixed(2)},{" "}
+                    {coords.lng.toFixed(2)})
                   </p>
                 )}
               </div>
@@ -377,8 +381,7 @@ function HomePage() {
                   {parkruns.length > 0 && (
                     <>
                       {" "}
-                      · {parkruns.length}{" "}
-                      {parkruns.length === 1 ? "parkrun" : "parkruns"}
+                      · {parkruns.length} {parkruns.length === 1 ? "parkrun" : "parkruns"}
                     </>
                   )}
                 </p>
@@ -395,8 +398,7 @@ function HomePage() {
                       Free weekly parkruns near you
                     </h2>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Every Saturday (juniors on Sunday) — free, timed, all
-                      abilities welcome.
+                      Every Saturday (juniors on Sunday) — free, timed, all abilities welcome.
                     </p>
                     <div className="mt-4 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {parkruns.map((event) => (
@@ -424,6 +426,49 @@ function HomePage() {
           </section>
         )}
 
+        {/* Upcoming races (when no location set) */}
+        {upcomingEvents && upcomingEvents.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 pb-16">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="font-display text-3xl font-semibold text-foreground">
+                Upcoming races
+              </h2>
+              <Link
+                to="/running-events-this-weekend"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                This weekend
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <p className="mt-2 text-muted-foreground">
+              Dates, distances and the details for your next start line.
+            </p>
+            <div className="mt-6 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {upcomingEvents.map((e) => (
+                <EventCard
+                  key={e.id ?? e.slug}
+                  event={{
+                    id: e.id ?? "",
+                    slug: e.slug,
+                    name: e.name ?? "",
+                    date_raw: e.date_raw,
+                    town: e.town,
+                    county: e.county,
+                    distance_type: e.distances,
+                    entry_fee: e.entry_fee,
+                    entry_url: e.entry_url,
+                    organiser_url: e.organiser_url,
+
+                    is_featured: e.is_featured ?? false,
+                    date_is_estimated: e.date_is_estimated,
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Browse by region */}
         <section className="mx-auto max-w-6xl px-4 pb-12">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -438,7 +483,7 @@ function HomePage() {
                 key={region.slug}
                 to="/running-events/$slug"
                 params={{ slug: region.slug }}
-                className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                className="directory-link group flex items-center justify-between gap-2 py-3 text-base font-medium text-foreground transition-colors"
               >
                 <span>{region.name}</span>
                 <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -463,7 +508,7 @@ function HomePage() {
                   key={c.slug}
                   to="/running-events-in-city/$city"
                   params={{ city: c.slug }}
-                  className="group flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+                  className="directory-link group flex items-center justify-between gap-2 py-3 text-base font-medium text-foreground transition-colors"
                 >
                   <span>{c.name}</span>
                   <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -497,12 +542,34 @@ function HomePage() {
           <div className="mt-6">
             <ChipLinkRow
               ariaLabel="Browse events by terrain"
-              chips={[
-                { kind: "link", key: "road", label: "Road races", linkProps: { to: "/road-races" } },
-                { kind: "link", key: "trail", label: "Trail running events", linkProps: { to: "/trail-running-events" } },
-                { kind: "link", key: "fell", label: "Fell races", linkProps: { to: "/fell-races" } },
-                { kind: "link", key: "multi-terrain", label: "Multi-terrain races", linkProps: { to: "/multi-terrain-races" } },
-              ] satisfies Chip[]}
+              chips={
+                [
+                  {
+                    kind: "link",
+                    key: "road",
+                    label: "Road races",
+                    linkProps: { to: "/road-races" },
+                  },
+                  {
+                    kind: "link",
+                    key: "trail",
+                    label: "Trail running events",
+                    linkProps: { to: "/trail-running-events" },
+                  },
+                  {
+                    kind: "link",
+                    key: "fell",
+                    label: "Fell races",
+                    linkProps: { to: "/fell-races" },
+                  },
+                  {
+                    kind: "link",
+                    key: "multi-terrain",
+                    label: "Multi-terrain races",
+                    linkProps: { to: "/multi-terrain-races" },
+                  },
+                ] satisfies Chip[]
+              }
             />
           </div>
         </section>
@@ -512,11 +579,9 @@ function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Link
               to="/parkrun-events"
-              className="group rounded-2xl border border-border bg-card p-6 shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+              className="group border-t border-border py-5 hover:border-primary transition-colors"
             >
-              <h3 className="text-lg font-semibold text-foreground">
-                Free weekly 5K · parkrun
-              </h3>
+              <h3 className="text-lg font-semibold text-foreground">Free weekly 5K · parkrun</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 1,100+ parkrun locations across the UK. Every Saturday, 9am.
               </p>
@@ -526,7 +591,7 @@ function HomePage() {
             </Link>
             <Link
               to="/junior-parkrun-events"
-              className="group rounded-2xl border border-border bg-card p-6 shadow-card hover:border-primary hover:shadow-card-hover transition-all"
+              className="group border-t border-border py-5 hover:border-primary transition-colors"
             >
               <h3 className="text-lg font-semibold text-foreground">
                 Free weekly 2K · junior parkrun
@@ -540,40 +605,6 @@ function HomePage() {
             </Link>
           </div>
         </section>
-
-        {/* Discover events across the UK (when no location set) */}
-        {upcomingEvents && upcomingEvents.length > 0 && (
-          <section className="mx-auto max-w-6xl px-4 pb-16">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Discover events across the UK
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              A selection of races coming up across the UK.
-            </p>
-            <div className="mt-6 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {upcomingEvents.map((e) => (
-                <EventCard
-                  key={e.id ?? e.slug}
-                  event={{
-                    id: e.id ?? "",
-                    slug: e.slug,
-                    name: e.name ?? "",
-                    date_raw: e.date_raw,
-                    town: e.town,
-                    county: e.county,
-                    distance_type: e.distances,
-                    entry_fee: e.entry_fee,
-                    entry_url: e.entry_url,
-                    organiser_url: e.organiser_url,
-                    
-                    is_featured: e.is_featured ?? false,
-                    date_is_estimated: e.date_is_estimated,
-                  }}
-                />
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       <Footer />

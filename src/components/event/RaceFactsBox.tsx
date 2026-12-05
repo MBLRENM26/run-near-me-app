@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 /** Short, at-a-glance facts shown as stat badges across the top. */
 const BADGE_FIELDS: [string, string][] = [
@@ -69,13 +70,14 @@ function ProseFact({ field, label, value }: { field: string; label: string; valu
       <span className="font-medium">{label}: </span>
       <span className={isLong && !expanded ? "line-clamp-3" : undefined}>{text}</span>
       {isLong && (
-        <button
+        <Button
           type="button"
           onClick={() => setExpanded((x) => !x)}
-          className="ml-1 font-medium text-primary hover:underline"
+          variant="link"
+          className="ml-1 h-auto p-0 font-medium text-primary hover:underline"
         >
           {expanded ? "Show less" : "Read more"}
-        </button>
+        </Button>
       )}
     </p>
   );
@@ -88,7 +90,12 @@ export type RaceFactsProps = { facts: { field: string; value: string }[]; lastCh
 export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
   const row = new Map<string, string>();
   for (const f of facts.facts) {
-    row.set(f.field, row.has(f.field) && row.get(f.field) !== f.value ? `${row.get(f.field)}; ${f.value}` : f.value);
+    row.set(
+      f.field,
+      row.has(f.field) && row.get(f.field) !== f.value
+        ? `${row.get(f.field)}; ${f.value}`
+        : f.value,
+    );
   }
 
   const badges = BADGE_FIELDS.filter(([k]) => row.has(k));
@@ -99,37 +106,45 @@ export function RaceFactsSection({ facts }: { facts: RaceFactsProps }) {
 
   if (!badges.length && !groups.length) return null;
   return (
-    <section className="mt-6">
+    <section className="mt-8 border-b border-border pb-6">
       <p className="text-sm text-muted-foreground">What you need to know</p>
-      <h2 className="mt-1 text-2xl font-bold text-foreground">Race details</h2>
+      <h2 className="mt-1 font-display text-3xl font-semibold text-foreground">Race details</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Look out for announcements about changes, updates or amendments to this event.
       </p>
 
       {badges.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {badges.map(([k, label]) => (
-            <li
-              key={k}
-              className="rounded-full border border-border bg-muted px-3 py-1 text-sm"
-            >
-              <span className="text-muted-foreground">{label}: </span>
-              <span className="font-medium text-foreground">{show(k, row.get(k)!)}</span>
-            </li>
-          ))}
+        <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-5 sm:grid-cols-4">
+          {badges.map(([k, label]) => {
+            const value = row.get(k);
+            if (value === undefined) return null;
+            return (
+              <li key={k} className="min-w-0">
+                <span className="block text-sm text-muted-foreground">{label}</span>
+                <span className="mt-1 block break-words font-display text-xl font-semibold text-foreground">
+                  {show(k, value)}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
 
-      {groups.map((g) => (
-        <div key={g.title} className="mt-5">
-          <h3 className="mb-1.5 text-sm font-semibold text-foreground">{g.title}</h3>
-          <div className="space-y-1.5">
-            {g.items.map(([k, label]) => (
-              <ProseFact key={k} field={k} label={label} value={row.get(k)!} />
-            ))}
+      <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {groups.map((g) => (
+          <div key={g.title} className="min-w-0">
+            <h3 className="mb-2 font-display text-xl font-semibold text-foreground">{g.title}</h3>
+            <div className="space-y-1.5">
+              {g.items.map(([k, label]) => {
+                const value = row.get(k);
+                return value === undefined ? null : (
+                  <ProseFact key={k} field={k} label={label} value={value} />
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   );
 }
@@ -139,22 +154,31 @@ export function OrganiserWords({ facts }: { facts: RaceFactsProps }) {
   const words = facts.facts.find((f) => f.field === "organiser_words")?.value;
   if (!words) return null;
   return (
-    <figure className="mt-6 border-l-4 border-primary pl-4">
-      <figcaption className="text-sm font-semibold text-foreground">From the organiser</figcaption>
-      <blockquote className="mt-1 text-sm leading-relaxed text-foreground">{words}</blockquote>
+    <figure className="mt-6 border-y border-border py-5">
+      <figcaption className="font-display text-xl font-semibold text-foreground">
+        From the organiser
+      </figcaption>
+      <blockquote className="mt-2 max-w-2xl text-base leading-relaxed text-foreground">
+        {words}
+      </blockquote>
     </figure>
   );
 }
 
 export function formatConfirmedMonth(iso: string): string {
-  return iso ? new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : "";
+  return iso
+    ? new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
+    : "";
 }
 
 export function RaceFactsContactLine() {
   return (
     <p className="text-sm text-muted-foreground">
       We will add further updates when available.{" "}
-      <Link to="/contact" className="underline text-foreground">Contact us</Link> if you have more information about this event.
+      <Link to="/contact" className="underline text-foreground">
+        Contact us
+      </Link>{" "}
+      if you have more information about this event.
     </p>
   );
 }

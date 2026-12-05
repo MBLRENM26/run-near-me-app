@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -78,12 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // route's head() to avoid duplicated tags.
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: `${SITE_URL}/og-image.png` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: `${SITE_NAME} — Find your next race` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -98,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap",
       },
     ],
     scripts: [
@@ -106,7 +101,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children:
           "(function(){try{var h=location.hostname;var ok=(h==='runningeventsnearme.com'||h==='www.runningeventsnearme.com');if(!ok){window.plausible=function(){};return;}try{var n=navigator||{};var ua=(n.userAgent||'');var bot=/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|bot|spider|crawl|preview|monitor|lighthouse|pagespeed|gtmetrix/i.test(ua);var nolang=(!n.languages||n.languages.length===0);var wd=(n.webdriver===true);var offscreen=(window.outerWidth===0||window.outerHeight===0);if(bot||nolang||wd||offscreen){window.plausible=function(){};return;}}catch(_){}window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init();var s=document.createElement('script');s.src='https://plausible.io/js/pa-PgTPkGiODRA9udffr9GAg.js';s.async=true;document.head.appendChild(s);}catch(e){window.plausible=function(){};}})()",
       },
-
     ],
   }),
   shellComponent: RootShell,
@@ -136,7 +130,9 @@ function RootComponent() {
     (window as any).__chunkReloadWired = true;
     const isChunkError = (msg: unknown) =>
       typeof msg === "string" &&
-      /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg);
+      /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(
+        msg,
+      );
     const reloadOnce = () => {
       const key = "__chunkReloadedAt";
       const last = Number(sessionStorage.getItem(key) || 0);

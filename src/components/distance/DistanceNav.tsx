@@ -30,7 +30,7 @@ function PillLink({
   count?: number;
 }) {
   const className = cn(
-    "inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+    "inline-flex min-h-11 items-center gap-1 rounded-sm border px-3.5 py-2 text-sm font-medium transition-colors",
     isActive
       ? "border-primary bg-primary text-primary-foreground"
       : "border-border bg-card text-foreground hover:border-primary hover:text-primary",
@@ -103,20 +103,11 @@ function PillLink({
         </Link>
       );
   }
-
 }
 
-export function DistanceNav({
-  active,
-  className,
-  regionSlug,
-  counts,
-}: DistanceNavProps) {
+export function DistanceNav({ active, className, regionSlug, counts }: DistanceNavProps) {
   return (
-    <nav
-      aria-label="Browse races by distance"
-      className={cn("flex flex-wrap gap-2", className)}
-    >
+    <nav aria-label="Browse races by distance" className={cn("flex flex-wrap gap-2", className)}>
       {DISTANCE_PAGE_LIST.map((cfg) => (
         <PillLink
           key={cfg.key}

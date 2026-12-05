@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { trackLocationSet } from "@/lib/analytics";
 import { isUkPostcode, isUkOutwardCode, geocodeOutward } from "@/lib/postcode";
 
-
 export type Coords = { lat: number; lng: number; label?: string };
 
 interface Props {
@@ -79,8 +78,7 @@ export function LocationPrompt({ onLocate }: Props) {
             );
             const json = await res.json();
             const hit = json?.result?.[0];
-            const label: string | undefined =
-              hit?.admin_district ?? hit?.postcode ?? undefined;
+            const label: string | undefined = hit?.admin_district ?? hit?.postcode ?? undefined;
             if (label) onLocate({ lat, lng, label });
           } catch {
             // keep "Your location" fallback
@@ -130,9 +128,7 @@ export function LocationPrompt({ onLocate }: Props) {
     }
     setLoadingPostcode(true);
     try {
-      const res = await fetch(
-        `https://api.postcodes.io/postcodes/${encodeURIComponent(trimmed)}`,
-      );
+      const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(trimmed)}`);
       const json = await res.json();
       if (!res.ok || !json.result) {
         toast.error("Couldn't find that postcode. Check and try again.");
@@ -162,13 +158,13 @@ export function LocationPrompt({ onLocate }: Props) {
           value={postcode}
           onChange={(e) => setPostcode(e.target.value)}
           placeholder="Postcode or event name"
-          className="h-14 flex-1 text-base"
+          className="h-14 min-w-0 flex-1 rounded-sm border-input bg-card text-base shadow-none"
         />
         <Button
           type="submit"
           size="lg"
           disabled={loadingPostcode || !postcode.trim()}
-          className="h-14 px-5 text-base font-medium shadow-card"
+          className="h-14 rounded-sm px-4 text-base font-semibold shadow-none sm:px-6"
         >
           {loadingPostcode ? (
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -179,14 +175,14 @@ export function LocationPrompt({ onLocate }: Props) {
         </Button>
       </form>
 
-      <div className="flex justify-center sm:justify-start">
+      <div className="flex justify-start">
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={useDeviceLocation}
           disabled={loadingGeo}
-          className="h-8 px-2 text-sm font-normal text-muted-foreground hover:text-foreground"
+          className="min-h-11 px-0 text-sm font-normal text-muted-foreground hover:bg-transparent hover:text-primary"
         >
           {loadingGeo ? (
             <Loader2 className="h-4 w-4 animate-spin" />

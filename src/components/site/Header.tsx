@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Footprints } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { HeaderSearch } from "./HeaderSearch";
 import {
   DropdownMenu,
@@ -15,27 +16,73 @@ export function Header({ compactOnMobile = false }: { compactOnMobile?: boolean 
   const showSearch = pathname !== "/";
 
   return (
-    <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-40">
-      <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between gap-4">
-        <Link to="/" search={{}} resetScroll className="flex items-center gap-2.5 group">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Footprints className="h-5 w-5" />
+    <header className="site-masthead sticky top-0 z-40 border-b border-masthead-foreground/15 bg-masthead text-masthead-foreground">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:gap-6">
+        <Link
+          to="/"
+          search={{}}
+          resetScroll
+          className="flex shrink-0 items-center gap-3 group"
+          aria-label="Running Events Near Me homepage"
+        >
+          <span className="border-r border-masthead-foreground/30 pr-3 font-display text-3xl font-bold leading-none">
+            RENM
           </span>
           <div className="flex flex-col leading-tight">
-            <span className="font-semibold text-foreground tracking-tight">
-              Running Events Near Me
-            </span>
-            <span className="text-xs text-muted-foreground hidden sm:block">
-              Find your next race.
+            <span className="hidden text-sm font-medium sm:block">
+              Running Events
+              <br />
+              Near Me
             </span>
           </div>
         </Link>
-        <nav className="flex items-center gap-3">
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-3">
           {showSearch && <HeaderSearch />}
           <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-foreground hover:text-primary transition-colors px-3 py-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              Why us
-              <ChevronDown className="h-4 w-4" />
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className="min-h-11 px-2 text-masthead-foreground hover:bg-masthead-foreground/10 hover:text-masthead-foreground sm:px-3"
+              >
+                Races
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link to="/" search={{}}>
+                  Find nearby races
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/running-events-this-weekend">This weekend</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/5k-races">5K races</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/10k-races">10K races</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/half-marathons">Half marathons</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/marathons">Marathons</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/trail-running-events">Trail races</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className="min-h-11 px-2 text-masthead-foreground hover:bg-masthead-foreground/10 hover:text-masthead-foreground sm:px-3"
+              >
+                Community
+                <ChevronDown className="h-4 w-4" />
+              </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
               <DropdownMenuItem asChild>
@@ -47,13 +94,19 @@ export function Header({ compactOnMobile = false }: { compactOnMobile?: boolean 
               <DropdownMenuItem asChild>
                 <Link to="/for-organisers">For organisers</Link>
               </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/running-clubs">Running clubs</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/list-your-event">List your event</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <Link
             to="/list-your-event"
             className={[
-              compactOnMobile ? "hidden sm:inline-flex" : "inline-flex",
-              "whitespace-nowrap text-sm font-medium text-foreground hover:text-primary transition-colors px-3 py-2 rounded-md",
+              compactOnMobile ? "hidden sm:inline-flex" : "hidden md:inline-flex",
+              "min-h-11 items-center whitespace-nowrap border border-masthead-foreground/40 px-3 py-2 text-sm font-medium text-masthead-foreground hover:bg-masthead-foreground/10 rounded-sm",
             ].join(" ")}
             activeProps={{ className: "text-primary" }}
           >

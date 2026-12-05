@@ -2,7 +2,13 @@ import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-rout
 import { Calendar, MapPin, Tag, ExternalLink, Mountain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShareRace } from "@/components/site/ShareRace";
-import { RaceFactsSection, RaceFactsContactLine, OrganiserWords, formatConfirmedMonth, formatLastChecked } from "@/components/event/RaceFactsBox";
+import {
+  RaceFactsSection,
+  RaceFactsContactLine,
+  OrganiserWords,
+  formatConfirmedMonth,
+  formatLastChecked,
+} from "@/components/event/RaceFactsBox";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,7 +25,6 @@ import { CourseIntelligence } from "@/components/events/CourseIntelligence";
 import { getEventPageData } from "@/lib/events.functions";
 import { setEventResponseHeaders } from "@/lib/event-response-headers";
 import { hasMeaningfulOrganiser } from "@/lib/event-indexability";
-
 
 import {
   buildAboutParagraph,
@@ -38,13 +43,7 @@ import {
 import { DISTANCE_PAGES } from "@/lib/distance-filters";
 import { eventNameWithYear } from "@/lib/event-title";
 import { buildUpcomingDescription, cleanStartTime, enrichTitle } from "@/lib/event-snippet";
-import {
-  formatEventDate,
-  eventYear,
-  isoDate,
-  shortEventDate,
-  eventProximity,
-} from "@/lib/date";
+import { formatEventDate, eventYear, isoDate, shortEventDate, eventProximity } from "@/lib/date";
 import { REGIONS } from "@/lib/regions";
 import { SITE_URL } from "@/lib/site";
 import { fromSearchValidator } from "@/lib/from-search";
@@ -58,7 +57,6 @@ import {
 import { isIndexableMonth } from "@/lib/month-summary";
 import { buildEventCtas } from "@/lib/event-ctas";
 import { DestinationPanel } from "@/components/events/DestinationPanel";
-
 
 function regionSlugFromName(name: string | null | undefined): string | null {
   if (!name) return null;
@@ -144,14 +142,10 @@ function OrganiserLine({
       ) : (
         <span className="font-medium">{organiserName}</span>
       )}
-      {!reviewed && (
-        <span className="text-muted-foreground"> — confirmation pending</span>
-      )}
+      {!reviewed && <span className="text-muted-foreground"> — confirmation pending</span>}
     </p>
   );
 }
-
-
 
 export const Route = createFileRoute("/events/$slug")({
   validateSearch: fromSearchValidator,
@@ -171,7 +165,6 @@ export const Route = createFileRoute("/events/$slug")({
         noindex: !data.gone && !!(data.indexability && !data.indexability.indexable),
       });
     }
-
 
     return data;
   },
@@ -204,24 +197,18 @@ export const Route = createFileRoute("/events/$slug")({
     // segment is dropped rather than fudged.
     const shortDate = shortEventDate(e);
     const distLabel = (e.distances?.trim() || e.discipline?.trim() || "").trim();
-    const distForTitle =
-      distLabel && distLabel.toLowerCase() !== "running" ? distLabel : "";
-    const mid = [distForTitle || null, place || null, shortDate || null]
-      .filter(Boolean)
-      .join(", ");
+    const distForTitle = distLabel && distLabel.toLowerCase() !== "running" ? distLabel : "";
+    const mid = [distForTitle || null, place || null, shortDate || null].filter(Boolean).join(", ");
     // Keep under ~60 chars for SERP display: drop mid-segments first, then year.
     const nameYear = eventNameWithYear(e.name, year);
     let titleSpec = mid ? `${nameYear} — ${mid}` : nameYear;
     if (titleSpec.length > 60) {
-      const shorter = shortDate
-        ? `${nameYear}${shortDate ? ` — ${shortDate}` : ""}`
-        : nameYear;
+      const shorter = shortDate ? `${nameYear}${shortDate ? ` — ${shortDate}` : ""}` : nameYear;
       titleSpec = shorter.length <= 60 ? shorter : (e.name ?? nameYear).slice(0, 60);
     }
 
     const dateLabel = formatEventDate(e);
     const distance = distLabel || "running";
-
 
     const headFacts = loaderData?.raceFacts?.facts ?? [];
     const headProximity = eventProximity(e);
@@ -231,7 +218,9 @@ export const Route = createFileRoute("/events/$slug")({
     const headEntryLink = classifyEventLink(e.entry_url);
     const headOrgLink = classifyEventLink(e.organiser_url);
     const hasRaceLink =
-      isTrustedLink(headEntryLink) || isTrustedLink(headOrgLink) || !!loaderData?.destinations?.length;
+      isTrustedLink(headEntryLink) ||
+      isTrustedLink(headOrgLink) ||
+      !!loaderData?.destinations?.length;
     const when = e.date_is_estimated
       ? dateLabel
         ? `, expected ${dateLabel.replace(" (date TBC)", "")} — date to be confirmed`
@@ -257,9 +246,7 @@ export const Route = createFileRoute("/events/$slug")({
     // Event JSON-LD: Google requires a full-precision startDate and a Place
     // location. Estimated (month-only) dates can't satisfy the date format,
     // so those events ship no JSON-LD rather than invalid markup.
-    const startISO = e.date_is_estimated
-      ? null
-      : (isoDate(e.date_from) ?? isoDate(e.sort_date));
+    const startISO = e.date_is_estimated ? null : (isoDate(e.date_from) ?? isoDate(e.sort_date));
     const endISO = isoDate(e.date_to) ?? startISO;
 
     // Indexability gate: when the event is a series-instance duplicate,
@@ -300,15 +287,12 @@ export const Route = createFileRoute("/events/$slug")({
         address: {
           "@type": "PostalAddress",
           ...(e.town ? { addressLocality: e.town } : {}),
-          ...(e.county || e.region
-            ? { addressRegion: e.county || e.region }
-            : {}),
+          ...(e.county || e.region ? { addressRegion: e.county || e.region } : {}),
           addressCountry: "GB",
         },
       };
       // A URL is not evidence of availability or organiser identity.
       // Omit offers/organizer until those facts have explicit verification.
-
     }
 
     // No FAQPage JSON-LD on event pages — the trust module below is
@@ -318,9 +302,7 @@ export const Route = createFileRoute("/events/$slug")({
 
     // BreadcrumbList JSON-LD: Home → Region → Event.
     const regionSlug = regionSlugFromName(e.region);
-    const crumbs: { name: string; item?: string }[] = [
-      { name: "Home", item: SITE_URL },
-    ];
+    const crumbs: { name: string; item?: string }[] = [{ name: "Home", item: SITE_URL }];
     if (e.region && regionSlug) {
       crumbs.push({
         name: e.region,
@@ -340,27 +322,34 @@ export const Route = createFileRoute("/events/$slug")({
     };
 
     const scripts = [
-      ...(jsonLd
-        ? [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }]
-        : []),
+      ...(jsonLd ? [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }] : []),
       {
         type: "application/ld+json",
         children: JSON.stringify(breadcrumbLd),
       },
     ];
 
+    const cover =
+      loaderData?.media?.find((m) => m.kind === "banner") ??
+      loaderData?.media?.find((m) => m.kind === "photo");
+    const socialImage = cover?.url.startsWith("https://") ? cover.url : null;
 
     return {
       meta: [
         { title: titleSpec },
         { name: "description", content: description },
-        ...(indexable
-          ? []
-          : [{ name: "robots", content: "noindex, follow" }]),
+        ...(indexable ? [] : [{ name: "robots", content: "noindex, follow" }]),
         { property: "og:title", content: titleSpec },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: canonical },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(socialImage
+          ? [
+              { property: "og:image", content: socialImage },
+              { name: "twitter:image", content: socialImage },
+            ]
+          : []),
       ],
       links: [{ rel: "canonical", href: canonical }],
       scripts,
@@ -371,12 +360,8 @@ export const Route = createFileRoute("/events/$slug")({
   errorComponent: EventError,
 });
 
-
-
-
 function EventDetailPage() {
-  const loaderData: import("@/lib/events.functions").EventPageResult =
-    Route.useLoaderData();
+  const loaderData: import("@/lib/events.functions").EventPageResult = Route.useLoaderData();
 
   if (loaderData.gone) {
     return <EventGoneTombstone />;
@@ -399,7 +384,8 @@ function EventDetailPage() {
     organiserConfirmedAt,
   } = loaderData;
   // Organiser-sent pictures: one top picture (banner, else photo) and a small logo by the name.
-  const topPicture = media.find((m) => m.kind === "banner") ?? media.find((m) => m.kind === "photo");
+  const topPicture =
+    media.find((m) => m.kind === "banner") ?? media.find((m) => m.kind === "photo");
   const raceLogo = media.find((m) => m.kind === "logo");
 
   // Site-wide link-trust policy: aggregator URLs are never rendered as
@@ -420,11 +406,7 @@ function EventDetailPage() {
 
   // Contextual internal links to Sprint B hub pages.
   const monthLink = monthLinkForEvent(e, { isPast });
-  const distanceMonthLink = distanceMonthLinkForEvent(
-    e,
-    related.distanceKey,
-    { isPast },
-  );
+  const distanceMonthLink = distanceMonthLinkForEvent(e, related.distanceKey, { isPast });
   const browseLinks = monthBrowseLinks(
     e,
     related.distanceKey,
@@ -433,31 +415,44 @@ function EventDetailPage() {
     isIndexableMonth,
   );
   // Build linked terrain segments matching the visible terrainLabel order.
-  const terrainSegments: Array<{ key: string; label: string; hub: ReturnType<typeof terrainHubFor> }> =
-    (e.terrain_tags ?? [])
-      .map((tag) => {
-        const hub = terrainHubFor(tag);
-        // Reuse the same visible labels as formatTerrain.
-        const label =
-          tag === "road" ? "Road" :
-          tag === "trail" ? "Trail" :
-          tag === "multi-terrain" ? "Multi-terrain" :
-          tag === "fell" ? "Fell" :
-          tag === "cross-country" ? "Cross-country" :
-          tag === "obstacle" ? "Obstacle" :
-          tag === "track" ? "Track" :
-          tag === "parkrun" ? "parkrun" :
-          tag === "night-trail" ? "Night trail" :
-          "";
-        return label ? { key: tag, label, hub } : null;
-      })
-      .filter((s): s is { key: string; label: string; hub: ReturnType<typeof terrainHubFor> } => s !== null);
+  const terrainSegments: Array<{
+    key: string;
+    label: string;
+    hub: ReturnType<typeof terrainHubFor>;
+  }> = (e.terrain_tags ?? [])
+    .map((tag) => {
+      const hub = terrainHubFor(tag);
+      // Reuse the same visible labels as formatTerrain.
+      const label =
+        tag === "road"
+          ? "Road"
+          : tag === "trail"
+            ? "Trail"
+            : tag === "multi-terrain"
+              ? "Multi-terrain"
+              : tag === "fell"
+                ? "Fell"
+                : tag === "cross-country"
+                  ? "Cross-country"
+                  : tag === "obstacle"
+                    ? "Obstacle"
+                    : tag === "track"
+                      ? "Track"
+                      : tag === "parkrun"
+                        ? "parkrun"
+                        : tag === "night-trail"
+                          ? "Night trail"
+                          : "";
+      return label ? { key: tag, label, hub } : null;
+    })
+    .filter(
+      (s): s is { key: string; label: string; hub: ReturnType<typeof terrainHubFor> } => s !== null,
+    );
 
   // Past events: no entry CTA at all — the race is done. Keep organiser
   // links accessible inline (see pastOrganiserLink below) but stop
   // promising "Enter now" / "View event details".
-  const proximityForCta =
-    proximity === "today" || proximity === "imminent" ? proximity : null;
+  const proximityForCta = proximity === "today" || proximity === "imminent" ? proximity : null;
   const ctas = buildEventCtas(e, { isPast, proximity: proximityForCta });
   const primaryCta = ctas?.primary ?? null;
   const secondaryCta = ctas?.secondary ?? null;
@@ -516,7 +511,6 @@ function EventDetailPage() {
     orgLink.kind === "organiser-site";
   const aboutListingFaqs = eventPageFaqs(!hasAnyTrustedLink);
 
-
   // "Other races in {Town}" — internal linking only when there are enough
   // genuine siblings to be useful.
   const showSameTown = sameTown.length >= 3 && !!e.town?.trim();
@@ -525,22 +519,16 @@ function EventDetailPage() {
   // events table has no updated_at/last_checked_at column to back that.
   const listingAdded = formatListingAdded(e.norm_created_at, e.created_at);
 
-  const relatedLabel = related.distanceKey
-    ? distancePlural(related.distanceKey)
-    : "running events";
-  const comboSlug = related.distanceKey
-    ? DISTANCE_PAGES[related.distanceKey].slug
-    : null;
-  const showCombo =
-    !!regionSlug && !!comboSlug && related.totalCount >= 3;
+  const relatedLabel = related.distanceKey ? distancePlural(related.distanceKey) : "running events";
+  const comboSlug = related.distanceKey ? DISTANCE_PAGES[related.distanceKey].slug : null;
+  const showCombo = !!regionSlug && !!comboSlug && related.totalCount >= 3;
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="mx-auto max-w-3xl px-4 pt-10 pb-12">
+        <section className="mx-auto max-w-4xl px-4 pt-10 pb-12">
           <BackToSearchBar />
           <Breadcrumb>
-
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
@@ -552,10 +540,7 @@ function EventDetailPage() {
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>
-                      <Link
-                        to="/running-events/$slug"
-                        params={{ slug: regionSlug }}
-                      >
+                      <Link to="/running-events/$slug" params={{ slug: regionSlug }}>
                         {e.region}
                       </Link>
                     </BreadcrumbLink>
@@ -564,9 +549,7 @@ function EventDetailPage() {
               )}
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage className="line-clamp-1">
-                  {e.name}
-                </BreadcrumbPage>
+                <BreadcrumbPage className="line-clamp-1">{e.name}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -578,12 +561,12 @@ function EventDetailPage() {
               width={topPicture.width}
               height={topPicture.height}
               fetchPriority="high"
-              className="mt-4 w-full h-auto max-h-80 rounded-xl border border-border object-cover"
+              className="mt-6 w-full h-auto max-h-80 rounded-lg border border-border object-cover"
             />
           )}
 
-          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-            <h1 className="min-w-0 text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+          <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+            <h1 className="min-w-0 font-display text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
               {e.name}
             </h1>
             {raceLogo && (
@@ -597,7 +580,7 @@ function EventDetailPage() {
             )}
           </div>
 
-          <div className="mt-5 space-y-2 text-base text-muted-foreground">
+          <div className="mt-6 grid gap-x-8 gap-y-3 border-y border-border py-5 text-base text-muted-foreground sm:grid-cols-2">
             {dateLabel && (
               <div className="flex flex-wrap items-center gap-2">
                 <Calendar className="h-4 w-4 shrink-0" />
@@ -674,14 +657,12 @@ function EventDetailPage() {
             ) : null}
           </div>
 
-
           <TrustProfileStrip
             governance={e.governance}
             licensed={e.licensed}
             organiser_type={e.organiser_type}
             race_profile={e.race_profile}
           />
-
 
           {/* Organiser identity is a supported fact and must render even when
               there is no trusted outbound CTA (aggregator-only entry_url,
@@ -716,13 +697,11 @@ function EventDetailPage() {
           )}
 
           {primaryCta && !showPilotPanel && (
-
-
-            <div className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+            <div className="mt-7 border-b border-border pb-6">
               <Button
                 asChild
                 size="lg"
-                className="h-12 w-full px-6 text-base font-semibold shadow-card sm:h-14 sm:w-auto sm:px-8 sm:text-lg"
+                className="h-12 w-full rounded-sm px-6 text-base font-semibold shadow-none sm:h-14 sm:w-auto sm:px-8 sm:text-lg"
               >
                 <a
                   href={primaryCta.href}
@@ -780,15 +759,15 @@ function EventDetailPage() {
                     }
                     className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
                   >
-                    <span>{secondaryCta.label}: {secondaryCta.host}</span>
+                    <span>
+                      {secondaryCta.label}: {secondaryCta.host}
+                    </span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </p>
               )}
               {proximityNote && (
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {proximityNote}
-                </p>
+                <p className="mt-3 text-sm text-muted-foreground">{proximityNote}</p>
               )}
             </div>
           )}
@@ -808,9 +787,7 @@ function EventDetailPage() {
 
           {usefulLinks.length >= 1 && (
             <div className="mt-4 rounded-xl border border-border bg-card p-4 shadow-sm">
-              <h3 className="text-sm font-semibold text-foreground mb-2.5">
-                Useful links
-              </h3>
+              <h3 className="text-sm font-semibold text-foreground mb-2.5">Useful links</h3>
               <ul className="space-y-2">
                 {usefulLinks.map((ul) => (
                   <li key={ul.href}>
@@ -828,15 +805,14 @@ function EventDetailPage() {
                           distance: e.distances ?? "unknown",
                           discipline: e.discipline ?? "road",
                           entry_domain: hostnameOf(ul.href),
-                          destination_role: classifyDestinationRole(
-                            ul.href,
-                            ul.label,
-                          ),
+                          destination_role: classifyDestinationRole(ul.href, ul.label),
                         })
                       }
                       className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
                     >
-                      <span>{ul.label} ({ul.host})</span>
+                      <span>
+                        {ul.label} ({ul.host})
+                      </span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </li>
@@ -864,9 +840,7 @@ function EventDetailPage() {
                         distance: e.distances ?? "unknown",
                         discipline: e.discipline ?? "road",
                         entry_domain: hostnameOf(pastOrganiserLink!.href),
-                        destination_role: classifyDestinationRole(
-                          pastOrganiserLink!.href,
-                        ),
+                        destination_role: classifyDestinationRole(pastOrganiserLink!.href),
                       })
                     }
                     className="font-medium text-primary hover:underline"
@@ -879,12 +853,9 @@ function EventDetailPage() {
             </div>
           )}
 
-
           {about && (
             <div className="mt-10">
-              <h2 className="text-xl font-semibold text-foreground">
-                About this race
-              </h2>
+              <h2 className="text-xl font-semibold text-foreground">About this race</h2>
               <p className="mt-2 text-muted-foreground leading-relaxed">
                 {about.intro}
                 {about.count && (
@@ -919,13 +890,8 @@ function EventDetailPage() {
 
           {courseProfile && <CourseIntelligence course={courseProfile} />}
 
-
           <div className="mt-8">
-            <RaceReminderSignup
-              eventId={e.id}
-              eventName={e.name}
-              sortDate={e.sort_date ?? null}
-            />
+            <RaceReminderSignup eventId={e.id} eventName={e.name} sortDate={e.sort_date ?? null} />
           </div>
 
           <p className="mt-6 text-sm text-muted-foreground">
@@ -941,23 +907,17 @@ function EventDetailPage() {
           </p>
 
           {showClaim && (
-
             <div className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-card">
-              <h2 className="text-xl font-semibold text-foreground">
-                Are you the organiser?
-              </h2>
+              <h2 className="text-xl font-semibold text-foreground">Are you the organiser?</h2>
               <p className="mt-2 text-muted-foreground">
-                Add your website and entry link to this listing — it's free and
-                takes 2 minutes.
+                Add your website and entry link to this listing — it's free and takes 2 minutes.
               </p>
               <div className="mt-5">
                 <Button asChild>
                   <Link
                     to="/list-your-event"
                     search={{ claim: e.slug }}
-                    onClick={() =>
-                      trackClaimInterest({ slug: e.slug, region: e.region })
-                    }
+                    onClick={() => trackClaimInterest({ slug: e.slug, region: e.region })}
                   >
                     Claim this listing
                   </Link>
@@ -986,9 +946,7 @@ function EventDetailPage() {
                         params={{ slug: r.slug }}
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
                       >
-                        <span className="font-medium text-foreground">
-                          {r.name}
-                        </span>
+                        <span className="font-medium text-foreground">{r.name}</span>
                         <span className="text-sm text-muted-foreground">
                           {[rDate, rLoc, rMiles].filter(Boolean).join(" · ")}
                         </span>
@@ -1004,8 +962,7 @@ function EventDetailPage() {
                     params={{ slug: regionSlug, distance: comboSlug }}
                     className="font-medium text-primary hover:underline"
                   >
-                    View all {related.totalCount.toLocaleString()} {relatedLabel}{" "}
-                    in {e.region} →
+                    View all {related.totalCount.toLocaleString()} {relatedLabel} in {e.region} →
                   </Link>
                 ) : regionSlug ? (
                   <Link
@@ -1036,9 +993,7 @@ function EventDetailPage() {
                         params={{ slug: r.slug }}
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
                       >
-                        <span className="font-medium text-foreground">
-                          {r.name}
-                        </span>
+                        <span className="font-medium text-foreground">{r.name}</span>
                         <span className="text-sm text-muted-foreground">
                           {[rDate, rLoc].filter(Boolean).join(" · ")}
                         </span>
@@ -1050,44 +1005,42 @@ function EventDetailPage() {
             </div>
           )}
 
-          {sameWeekendNearby.length >= 3 && (e.county || e.region) && (() => {
-            const hasRegionFill = sameWeekendNearby.some((r) => r.scope === "region");
-            const allCounty = !hasRegionFill && !!e.county;
-            const heading = allCounty
-              ? `Same weekend nearby in ${e.county}`
-              : e.region
-                ? `Same weekend nearby in ${e.region}`
-                : "Same weekend nearby";
-            return (
-              <div className="mt-12">
-                <h2 className="text-xl font-semibold text-foreground">
-                  {heading}
-                </h2>
-                <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-                  {sameWeekendNearby.map((r) => {
-                    const rDate = formatEventDate(r);
-                    const rLoc = r.town || r.county;
-                    return (
-                      <li key={r.id}>
-                        <Link
-                          to="/events/$slug"
-                          params={{ slug: r.slug }}
-                          className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
-                        >
-                          <span className="font-medium text-foreground">
-                            {r.name}
-                          </span>
-                          <span className="text-sm text-muted-foreground">
-                            {[rDate, rLoc].filter(Boolean).join(" · ")}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })()}
+          {sameWeekendNearby.length >= 3 &&
+            (e.county || e.region) &&
+            (() => {
+              const hasRegionFill = sameWeekendNearby.some((r) => r.scope === "region");
+              const allCounty = !hasRegionFill && !!e.county;
+              const heading = allCounty
+                ? `Same weekend nearby in ${e.county}`
+                : e.region
+                  ? `Same weekend nearby in ${e.region}`
+                  : "Same weekend nearby";
+              return (
+                <div className="mt-12">
+                  <h2 className="text-xl font-semibold text-foreground">{heading}</h2>
+                  <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+                    {sameWeekendNearby.map((r) => {
+                      const rDate = formatEventDate(r);
+                      const rLoc = r.town || r.county;
+                      return (
+                        <li key={r.id}>
+                          <Link
+                            to="/events/$slug"
+                            params={{ slug: r.slug }}
+                            className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
+                          >
+                            <span className="font-medium text-foreground">{r.name}</span>
+                            <span className="text-sm text-muted-foreground">
+                              {[rDate, rLoc].filter(Boolean).join(" · ")}
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })()}
 
           {otherRacesByOrganiser.length >= 2 && matchingClub && e.organiser && (
             <div className="mt-12">
@@ -1105,9 +1058,7 @@ function EventDetailPage() {
                         params={{ slug: r.slug }}
                         className="flex flex-col gap-0.5 px-4 py-3 hover:bg-muted/50 transition-colors"
                       >
-                        <span className="font-medium text-foreground">
-                          {r.name}
-                        </span>
+                        <span className="font-medium text-foreground">{r.name}</span>
                         <span className="text-sm text-muted-foreground">
                           {[rDate, rLoc].filter(Boolean).join(" · ")}
                         </span>
@@ -1120,12 +1071,8 @@ function EventDetailPage() {
           )}
 
           <section className="mt-12">
-            <h2 className="text-xl font-semibold text-foreground">
-              About this listing
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              How Running Events Near Me works.
-            </p>
+            <h2 className="text-xl font-semibold text-foreground">About this listing</h2>
+            <p className="mt-2 text-sm text-muted-foreground">How Running Events Near Me works.</p>
             <Accordion type="single" collapsible className="mt-3">
               {aboutListingFaqs.map((f) => (
                 <AccordionItem key={f.id} value={f.id}>
@@ -1139,27 +1086,37 @@ function EventDetailPage() {
               ))}
             </Accordion>
             <p className="mt-4 text-sm">
-              <Link
-                to="/about"
-                className="font-medium text-primary hover:underline"
-              >
+              <Link to="/about" className="font-medium text-primary hover:underline">
                 See all FAQs →
               </Link>
             </p>
           </section>
 
           {browseLinks.length > 0 && monthLink && (
-            <nav aria-label="More races this month" className="mt-8 rounded-lg border border-border p-4">
-              <h2 className="text-base font-semibold text-foreground">More races in {monthLink.label}</h2>
+            <nav
+              aria-label="More races this month"
+              className="mt-8 rounded-lg border border-border p-4"
+            >
+              <h2 className="text-base font-semibold text-foreground">
+                More races in {monthLink.label}
+              </h2>
               <ul className="mt-2 space-y-1">
                 {browseLinks.map((l) => (
                   <li key={l.kind}>
                     {l.kind === "month" ? (
-                      <Link to="/running-events/$slug" params={{ slug: monthLink.slug }} className="text-primary hover:underline">
+                      <Link
+                        to="/running-events/$slug"
+                        params={{ slug: monthLink.slug }}
+                        className="text-primary hover:underline"
+                      >
                         {l.label} ({l.count}) →
                       </Link>
                     ) : distanceMonthLink ? (
-                      <Link to={distanceMonthLink.to} params={distanceMonthLink.params} className="text-primary hover:underline">
+                      <Link
+                        to={distanceMonthLink.to}
+                        params={distanceMonthLink.params}
+                        className="text-primary hover:underline"
+                      >
                         {l.label} ({l.count}) →
                       </Link>
                     ) : null}
@@ -1177,7 +1134,6 @@ function EventDetailPage() {
             </div>
           )}
         </section>
-
       </main>
       <Footer />
     </div>
@@ -1217,8 +1173,8 @@ function EventGoneTombstone() {
             This event has already taken place
           </h1>
           <p className="mt-3 text-muted-foreground">
-            The race has finished and this listing is no longer active. Browse
-            upcoming events, or find similar races by distance or region.
+            The race has finished and this listing is no longer active. Browse upcoming events, or
+            find similar races by distance or region.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -1245,13 +1201,10 @@ function EventGoneTombstone() {
 function EventError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold text-foreground">
-          Couldn't load this event
-        </h1>
+        <h1 className="text-xl font-semibold text-foreground">Couldn't load this event</h1>
         <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
         <button
           onClick={() => {
