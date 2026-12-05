@@ -1,7 +1,7 @@
 # Roadmap (19 Oct 2026)
 
 ## Athletic Dossier visual refresh (approved 5 Dec 2026)
-- [x] Add the approved R logo beside RENM in the shared public header, including the homepage; preserve mobile navigation. Needs another publish after Mike's reported 5 Dec publication.
+- [x] Correct the public header and social card: the approved R supplies the first letter of RENM, joined directly to ENM rather than duplicated beside the name. Desktop/phone navigation preserved; needs another publish after Mike's reported 5 Dec publication.
 - [x] Create graphite R logo and social-card examples for Mike's review; checked actual 16/32/64px icon samples. Existing favicon and social assets unchanged.
 - [x] Apply the approved graphite R logo to SVG/PNG/ICO favicons and the phone icon, plus the matching social card. Versioned icon links; existing event-specific share photos preserved. Preview only; publication remains separate.
 - [x] Finish the remaining public-page copy and directory treatment: runner information, contact/listing/claim/report forms, club details, distance/region/month/weekend/search and specialist/parkrun listings. Removed generic price ranges and unsupported turnaround promises; privacy terms and discovery/submission behaviour unchanged. Verified 66 desktop/phone page visits, real race/report navigation, FAQ and month filters; 22 regression tests passed. Preview only; no real submissions sent.

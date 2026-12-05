@@ -26,16 +26,13 @@ export function Header({ compactOnMobile = false }: { compactOnMobile?: boolean 
           aria-label="Running Events Near Me homepage"
         >
           <img
-            src="/favicon.svg?v=r1"
-            alt=""
-            width={48}
-            height={48}
-            className="h-10 w-10 shrink-0 sm:h-12 sm:w-12"
+            src="/renm-logo.svg?v=1"
+            alt="RENM"
+            width={110}
+            height={40}
+            className="h-8 w-auto shrink-0 sm:h-10"
           />
-          <span className="font-display text-2xl font-bold leading-none max-[360px]:hidden sm:border-r sm:border-masthead-foreground/30 sm:pr-3 sm:text-3xl">
-            RENM
-          </span>
-          <div className="flex flex-col leading-tight">
+          <div className="hidden flex-col border-l border-masthead-foreground/30 pl-3 leading-tight sm:flex">
             <span className="hidden text-sm font-medium sm:block">
               Running Events
               <br />
