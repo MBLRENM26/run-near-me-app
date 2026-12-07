@@ -5,6 +5,7 @@ import { isUkOutwardCode, normalisePostcode } from "@/lib/postcode";
 import type { Coordinates } from "@/lib/source-enrichment";
 import { planScottishAthleticsBatch, type JustGoEvent } from "@/lib/sync-scottish-athletics-plan";
 import { requestScottishPage } from "@/lib/scottish-request-retry";
+import { readScottishInventory } from "@/lib/scottish-inventory";
 
 // Syncs running events from the Scottish Athletics public event browser
 // (JustGo widget API) into the events table. Idempotent: upserts on norm_id.
@@ -179,37 +180,23 @@ export async function runScottishAthleticsSync(): Promise<ScottishAthleticsSyncR
 
     // Scotland-scoped rows for name/date dedupe + updated-vs-new accounting.
     // NOTE: source_url is included so the planner can index by JustGo ref.
-    const { data: existing, error: exErr } = await supabaseAdmin
+    const existing = await readScottishInventory((from, to) => supabaseAdmin
       .from("events")
       .select(
         "slug, name, date_from, norm_id, source, source_url, lat, lng, distance_tags, terrain_tags, is_curated_tags, governance, race_profile",
       )
       .eq("status", "ACTIVE")
-      .or("region.eq.Scotland,country.eq.Scotland");
-    if (exErr) {
-      await run.finish({
-        status: "error",
-        error_message: exErr.message,
-        fetched: all.length,
-        active: running.length,
-      });
-      throw new Error(exErr.message);
-    }
+      .or("region.eq.Scotland,country.eq.Scotland")
+      .order("id", { ascending: true })
+      .range(from, to));
 
     // Global slug set — a Scotland event's slug can collide with any other
     // region's event. Without this the DB unique index throws on upsert.
-    const { data: allSlugRows, error: allSlugErr } = await supabaseAdmin
+    const allSlugRows = await readScottishInventory((from, to) => supabaseAdmin
       .from("events")
-      .select("slug, norm_id");
-    if (allSlugErr) {
-      await run.finish({
-        status: "error",
-        error_message: allSlugErr.message,
-        fetched: all.length,
-        active: running.length,
-      });
-      throw new Error(allSlugErr.message);
-    }
+      .select("slug, norm_id")
+      .order("id", { ascending: true })
+      .range(from, to));
     const globalSlugOwners = new Map<string, string | null>(
       (allSlugRows ?? [])
         .filter((r): r is { slug: string; norm_id: string | null } => !!r.slug)

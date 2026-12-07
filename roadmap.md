@@ -1,5 +1,9 @@
 # Roadmap (19 Oct 2026)
 
+## Scottish slug inventory repair (approved 7 Dec 2026)
+- [x] Paginate global slug ownership and Scotland-scoped identities; 27 regression tests passed, including collisions beyond 1000 rows and later-page failures. Authorised preview rerun saved a successful receipt at 06:41 UTC: 82 fetched, 60 running, 58 written (29 new, 29 updated), two duplicates skipped. Turkey Trot page returned 200 with the correct 13 Dec date and no browser errors. No schema, media or research changes.
+- [ ] Publish the inventory repair so the scheduled production sync uses it. Blocker: Mike's publication; the successful rerun has already updated the shared database.
+
 ## Own-race organiser widget (approved 5 Dec 2026)
 - [x] Add organiser-only embeds using approved identities and accepted verified organising links; public confirmed-future UK race fields only, light/dark themes and tracked hand-offs. 18 tests passed; real Great Bentley output and race-page hand-off checked on desktop/phone, invalid/candidate identities return 404. Preview only; no data/schema changes or payment work.
 - [ ] Pilot with a named organiser or club with more than two races. Blocker: no approved identity currently has three accepted verified upcoming races; ownership must be verified rather than inferred. Publication and installation on another site remain separate.
