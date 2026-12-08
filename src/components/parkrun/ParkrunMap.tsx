@@ -61,9 +61,18 @@ export function ParkrunMap({
     const bounds: L.LatLngTuple[] = [];
     for (const l of locations) {
       if (l.lat == null || l.lng == null) continue;
-      const m = L.marker([l.lat, l.lng], { icon: defaultIcon }).bindPopup(
-        `<a href="/parkrun-events/${l.slug}" style="font-weight:600">${l.name}</a><br/>${l.distance ?? ""}`,
-      );
+      // Built as DOM nodes with text content, never an HTML string, so
+      // stored names cannot inject markup into the popup.
+      const popup = document.createElement("div");
+      const link = document.createElement("a");
+      link.href = `/parkrun-events/${encodeURIComponent(l.slug)}`;
+      link.style.fontWeight = "600";
+      link.textContent = l.name;
+      popup.append(link);
+      if (l.distance) {
+        popup.append(document.createElement("br"), document.createTextNode(l.distance));
+      }
+      const m = L.marker([l.lat, l.lng], { icon: defaultIcon }).bindPopup(popup);
       m.addTo(layer);
       bounds.push([l.lat, l.lng]);
     }

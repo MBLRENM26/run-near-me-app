@@ -124,7 +124,6 @@ export type PackView = {
 
 export const listOrganiserPacks = createServerFn({ method: "GET" }).handler(async (): Promise<PackView[]> => {
   const db = await dbForAdmin();
-  const { MEDIA_BUCKET } = await import("./organiser-pack.server");
   const packs = await db.from("organiser_packs").select("id,status,created_at,sender,note,summary,event_id").order("created_at", { ascending: false }).limit(40);
   if (packs.error) throw new Error(packs.error.message);
   const ids = (packs.data ?? []).map((p) => p.id);
@@ -135,16 +134,13 @@ export const listOrganiserPacks = createServerFn({ method: "GET" }).handler(asyn
     db.from("organiser_pack_facts").select("id,pack_id,field,value,quote,decision,reason").in("pack_id", ids).order("created_at").limit(5000),
   ]);
   if (events.error || items.error || facts.error) throw new Error((events.error ?? items.error ?? facts.error)?.message ?? "Could not load updates");
-  const paths = (items.data ?? []).flatMap((i) => (i.display_path ? [i.display_path] : []));
-  const signed = paths.length ? await db.storage.from(MEDIA_BUCKET).createSignedUrls(paths, 900) : { data: [] };
-  const urlOf = new Map((signed.data ?? []).flatMap((s) => (s.path && s.signedUrl ? [[s.path, s.signedUrl] as const] : [])));
   return (packs.data ?? []).map((p) => {
     const e = (events.data ?? []).find((x) => x.id === p.event_id);
     return {
       id: p.id, status: p.status, createdAt: p.created_at, sender: p.sender, note: p.note,
       event: { name: e?.name ?? "Unknown race", slug: e?.slug ?? null, dateFrom: e?.date_from ?? null },
       summary: (p.summary ?? {}) as Record<string, number>,
-      items: (items.data ?? []).filter((i) => i.pack_id === p.id).map((i) => ({ id: i.id, kind: i.kind, filename: i.filename, decision: i.decision, reason: i.reason, previewUrl: i.display_path ? urlOf.get(i.display_path) ?? null : null })),
+      items: (items.data ?? []).filter((i) => i.pack_id === p.id).map((i) => ({ id: i.id, kind: i.kind, filename: i.filename, decision: i.decision, reason: i.reason, previewUrl: i.display_path ? `/api/admin/organiser-preview/${i.id}` : null })),
       facts: (facts.data ?? []).filter((f) => f.pack_id === p.id).map((f) => ({ id: f.id, field: f.field, value: f.value, quote: f.quote, decision: f.decision, reason: f.reason })),
     };
   });

@@ -105,7 +105,9 @@ export const Route = createFileRoute("/api/public/import-clubs")({
 
         const draft = accepted.map((c) => ({
           row: c,
-          baseSlug: (c.slug?.trim() || slugify(c.name)) || c.norm_id,
+          // Always normalised to [a-z0-9-], so a supplied slug can never add
+          // terms or wildcards to the collision filter below.
+          baseSlug: slugify(c.slug?.trim() || "") || slugify(c.name) || slugify(c.norm_id) || "club",
         }));
 
         // Find existing slugs that could collide. Exclude rows being updated

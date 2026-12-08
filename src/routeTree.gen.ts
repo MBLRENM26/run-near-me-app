@@ -105,6 +105,7 @@ import { Route as ApiPublicAdminSyncEnglandAthleticsRouteImport } from './routes
 import { Route as ApiPublicAdminIndexabilityStatsRouteImport } from './routes/api/public/admin/indexability-stats'
 import { Route as ApiPublicAdminFixEventUrlsRouteImport } from './routes/api/public/admin/fix-event-urls'
 import { Route as ApiPublicAdminBackfillOrganiserMatchRouteImport } from './routes/api/public/admin/backfill-organiser-match'
+import { Route as ApiAdminOrganiserPreviewIdRouteImport } from './routes/api/admin/organiser-preview.$id'
 import { Route as AdminShellAdminOrganiserIdentitiesUnresolvedRouteImport } from './routes/_adminShell.admin.organiser-identities.unresolved'
 import { Route as AdminShellAdminEventsNewRouteImport } from './routes/_adminShell.admin.events.new'
 import { Route as AdminShellAdminEventsEnrichDatesRouteImport } from './routes/_adminShell.admin.events.enrich-dates'
@@ -629,6 +630,12 @@ const ApiPublicAdminBackfillOrganiserMatchRoute =
     path: '/api/public/admin/backfill-organiser-match',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAdminOrganiserPreviewIdRoute =
+  ApiAdminOrganiserPreviewIdRouteImport.update({
+    id: '/api/admin/organiser-preview/$id',
+    path: '/api/admin/organiser-preview/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminShellAdminOrganiserIdentitiesUnresolvedRoute =
   AdminShellAdminOrganiserIdentitiesUnresolvedRouteImport.update({
     id: '/unresolved',
@@ -758,6 +765,7 @@ export interface FileRoutesByFullPath {
   '/admin/events/enrich-dates': typeof AdminShellAdminEventsEnrichDatesRoute
   '/admin/events/new': typeof AdminShellAdminEventsNewRoute
   '/admin/organiser-identities/unresolved': typeof AdminShellAdminOrganiserIdentitiesUnresolvedRoute
+  '/api/admin/organiser-preview/$id': typeof ApiAdminOrganiserPreviewIdRoute
   '/api/public/admin/backfill-organiser-match': typeof ApiPublicAdminBackfillOrganiserMatchRoute
   '/api/public/admin/fix-event-urls': typeof ApiPublicAdminFixEventUrlsRoute
   '/api/public/admin/indexability-stats': typeof ApiPublicAdminIndexabilityStatsRoute
@@ -863,6 +871,7 @@ export interface FileRoutesByTo {
   '/admin/events/enrich-dates': typeof AdminShellAdminEventsEnrichDatesRoute
   '/admin/events/new': typeof AdminShellAdminEventsNewRoute
   '/admin/organiser-identities/unresolved': typeof AdminShellAdminOrganiserIdentitiesUnresolvedRoute
+  '/api/admin/organiser-preview/$id': typeof ApiAdminOrganiserPreviewIdRoute
   '/api/public/admin/backfill-organiser-match': typeof ApiPublicAdminBackfillOrganiserMatchRoute
   '/api/public/admin/fix-event-urls': typeof ApiPublicAdminFixEventUrlsRoute
   '/api/public/admin/indexability-stats': typeof ApiPublicAdminIndexabilityStatsRoute
@@ -970,6 +979,7 @@ export interface FileRoutesById {
   '/_adminShell/admin/events/enrich-dates': typeof AdminShellAdminEventsEnrichDatesRoute
   '/_adminShell/admin/events/new': typeof AdminShellAdminEventsNewRoute
   '/_adminShell/admin/organiser-identities/unresolved': typeof AdminShellAdminOrganiserIdentitiesUnresolvedRoute
+  '/api/admin/organiser-preview/$id': typeof ApiAdminOrganiserPreviewIdRoute
   '/api/public/admin/backfill-organiser-match': typeof ApiPublicAdminBackfillOrganiserMatchRoute
   '/api/public/admin/fix-event-urls': typeof ApiPublicAdminFixEventUrlsRoute
   '/api/public/admin/indexability-stats': typeof ApiPublicAdminIndexabilityStatsRoute
@@ -1077,6 +1087,7 @@ export interface FileRouteTypes {
     | '/admin/events/enrich-dates'
     | '/admin/events/new'
     | '/admin/organiser-identities/unresolved'
+    | '/api/admin/organiser-preview/$id'
     | '/api/public/admin/backfill-organiser-match'
     | '/api/public/admin/fix-event-urls'
     | '/api/public/admin/indexability-stats'
@@ -1182,6 +1193,7 @@ export interface FileRouteTypes {
     | '/admin/events/enrich-dates'
     | '/admin/events/new'
     | '/admin/organiser-identities/unresolved'
+    | '/api/admin/organiser-preview/$id'
     | '/api/public/admin/backfill-organiser-match'
     | '/api/public/admin/fix-event-urls'
     | '/api/public/admin/indexability-stats'
@@ -1288,6 +1300,7 @@ export interface FileRouteTypes {
     | '/_adminShell/admin/events/enrich-dates'
     | '/_adminShell/admin/events/new'
     | '/_adminShell/admin/organiser-identities/unresolved'
+    | '/api/admin/organiser-preview/$id'
     | '/api/public/admin/backfill-organiser-match'
     | '/api/public/admin/fix-event-urls'
     | '/api/public/admin/indexability-stats'
@@ -1373,6 +1386,7 @@ export interface RootRouteChildren {
   LovableEmailEventsRoute: typeof LovableEmailEventsRoute
   ParkrunEventsRegionRegionRoute: typeof ParkrunEventsRegionRegionRoute
   RunningEventsSlugDistanceRoute: typeof RunningEventsSlugDistanceRoute
+  ApiAdminOrganiserPreviewIdRoute: typeof ApiAdminOrganiserPreviewIdRoute
   ApiPublicAdminBackfillOrganiserMatchRoute: typeof ApiPublicAdminBackfillOrganiserMatchRoute
   ApiPublicAdminFixEventUrlsRoute: typeof ApiPublicAdminFixEventUrlsRoute
   ApiPublicAdminIndexabilityStatsRoute: typeof ApiPublicAdminIndexabilityStatsRoute
@@ -2067,6 +2081,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAdminBackfillOrganiserMatchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/organiser-preview/$id': {
+      id: '/api/admin/organiser-preview/$id'
+      path: '/api/admin/organiser-preview/$id'
+      fullPath: '/api/admin/organiser-preview/$id'
+      preLoaderRoute: typeof ApiAdminOrganiserPreviewIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_adminShell/admin/organiser-identities/unresolved': {
       id: '/_adminShell/admin/organiser-identities/unresolved'
       path: '/unresolved'
@@ -2271,6 +2292,7 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailEventsRoute: LovableEmailEventsRoute,
   ParkrunEventsRegionRegionRoute: ParkrunEventsRegionRegionRoute,
   RunningEventsSlugDistanceRoute: RunningEventsSlugDistanceRoute,
+  ApiAdminOrganiserPreviewIdRoute: ApiAdminOrganiserPreviewIdRoute,
   ApiPublicAdminBackfillOrganiserMatchRoute:
     ApiPublicAdminBackfillOrganiserMatchRoute,
   ApiPublicAdminFixEventUrlsRoute: ApiPublicAdminFixEventUrlsRoute,

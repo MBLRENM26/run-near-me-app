@@ -160,6 +160,8 @@ export const adminLogin = createServerFn({ method: "POST" })
   });
 
 export const adminLogout = createServerFn({ method: "POST" }).handler(async () => {
+  // Signing out revokes every admin session, so only a signed-in admin may do it.
+  if (!(await isAdminAuthenticated())) return { ok: true };
   await clearAdminSession();
   return { ok: true };
 });

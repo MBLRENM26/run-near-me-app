@@ -105,7 +105,9 @@ export const submitEventChangeReport = createServerFn({ method: 'POST' })
         .eq('status', 'new')
         .maybeSingle()
       if (existing?.id) {
-        return { ok: true, alreadyReported: true, id: existing.id }
+        // Answer exactly as for a new report: never confirm that this
+        // email already reported the event, and never return the row id.
+        return { ok: true, alreadyReported: false, id: null }
       }
 
       // Compose the event_details summary — the SubmissionRow admin card
@@ -155,6 +157,6 @@ export const submitEventChangeReport = createServerFn({ method: 'POST' })
         console.warn('[submitEventChangeReport] notify failed', err),
       )
 
-      return { ok: true, alreadyReported: false, id: inserted.id }
+      return { ok: true, alreadyReported: false, id: null }
     },
   )
