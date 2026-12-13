@@ -37,6 +37,19 @@ describe("reviewed wayfinding", () => {
     expect(destinations[0].reviewNote).toContain("closed when reviewed");
     expect(destinations[0].reviewedOn).toBe("2026-09-28");
   });
+  it("shows Lossiemouth's provider page as race details with closed-entry evidence, never an entry action", () => {
+    const lossie = WAYFINDING_REVIEWS.find(
+      (r) => r.expected.id === "7fb2659d-76f2-40af-a2f7-439ed2f4514d",
+    );
+    expect(lossie).toBeDefined();
+    const destinations = buildReviewedDestinations(lossie!.expected);
+    expect(destinations).toHaveLength(1);
+    expect(destinations[0]?.destinationRole).toBe("official_information");
+    expect(destinations[0]?.linkType).not.toBe("entry");
+    expect(destinations[0]?.action).toBe("View race details at EntryCentral");
+    expect(destinations[0]?.action).not.toMatch(/enter/i);
+    expect(destinations[0]?.reviewNote).toContain("closed when reviewed");
+  });
   it("suppresses entry actions after an occurrence", () => {
     const layout = resolvePanelLayout(buildReviewedDestinations(horse), { isPast: true });
     expect(JSON.stringify(layout)).not.toContain(horse.entry_url);

@@ -82,11 +82,9 @@ Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
 
 Done: 5 distance labels corrected, 4 double listings merged, 8 locations/pins filled, 5 official pages added, Kent Spring licence state recorded. All audited in `event_edits`.
 
+Follow-ups applied 13 Dec 2026 (Mike verified): High Lodge Spring cancelled; Stoke Stampede EA entry page; Jack Crawford review reverted and club race page stored; Neil McCover EntryCentral entry page; Lossiemouth EntryCentral details page with closed-entry note; Wickersley charity information page. Not done: Neil McCover 10:30 start as a quoted race detail.
+
 Open, waiting on Mike:
-- High Lodge Half Marathon Spring (4 Apr): two booking/listing sites mark this edition cancelled; Raw Trails' own page still lists it. Confirm before changing status.
-- Stoke Stampede (3 Jan): organiser site footer still says the 2027 date is not set; the England Athletics licence gives 3 Jan. Confirm.
-- Jack Crawford 10K: official page is https://www.springburnharriers.co.uk/jack-crawford-10k-2027/ but the stored link is a reviewed, protected value; needs the review reversed in Sources and race research first.
-- Neil McCover Half and Lossiemouth Half: organiser pages still describe the previous edition, so not linked. Wickersley 10k: no organiser-owned site found.
 - Optional: make monthly lists read "half" and distance text when only a surface label exists; repeat the audit for 5K, 10-mile and marathon lists.
 
 ## Monthly-list follow-through measurement (set 13 Dec 2026)

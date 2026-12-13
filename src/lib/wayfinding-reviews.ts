@@ -119,6 +119,26 @@ export const WAYFINDING_REVIEWS: readonly WayfindingReview[] = [
       },
     ],
   },
+  {
+    expected: {
+      id: "7fb2659d-76f2-40af-a2f7-439ed2f4514d",
+      sort_date: "2027-02-14",
+      entry_url:
+        "https://scottishathletics.justgo.com/workbench/public/Events?ref=D0914B28FD5C856612E80701023F3F5B57AAE56B",
+      organiser_url: "https://www.entrycentral.com/lossiehalfmarathon",
+    },
+    reviewedOn: "2026-12-13",
+    destinations: [
+      {
+        role: "official_details",
+        provider: "EntryCentral",
+        label: "View race details at EntryCentral",
+        href: "https://www.entrycentral.com/lossiehalfmarathon",
+        evidenceUrl: "https://www.entrycentral.com/lossiehalfmarathon",
+        note: "EntryCentral showed entries closed when reviewed. Check the linked page for changes.",
+      },
+    ],
+  },
 ];
 
 export function findWayfindingReview(row: WayfindingRow): WayfindingReview | undefined {
