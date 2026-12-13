@@ -77,3 +77,14 @@ Plan: .lovable/plan/organiser-updates-that-publish-themselves-2026-12-03.md
 
 - [ ] Smaller search engines (24 Oct 2026): Brave finds the site for "runningeventsnearme" but not for 4 race-name searches (Great Bentley, Adnams, Petts Wood, Carnethy); Mojeek showed nothing (may be blocking automated checks). Robots file allows all crawlers. Recheck ~31 Oct. Yandex Webmaster: waiting on Mike's verification code.
 - [x] Region × distance month breakdown + postcode box; flat half marathons page (26 Oct)
+
+## January–April 2027 half-marathon and 10K accuracy pass (13 Dec 2026)
+
+Done: 5 distance labels corrected, 4 double listings merged, 8 locations/pins filled, 5 official pages added, Kent Spring licence state recorded. All audited in `event_edits`.
+
+Open, waiting on Mike:
+- High Lodge Half Marathon Spring (4 Apr): two booking/listing sites mark this edition cancelled; Raw Trails' own page still lists it. Confirm before changing status.
+- Stoke Stampede (3 Jan): organiser site footer still says the 2027 date is not set; the England Athletics licence gives 3 Jan. Confirm.
+- Jack Crawford 10K: official page is https://www.springburnharriers.co.uk/jack-crawford-10k-2027/ but the stored link is a reviewed, protected value; needs the review reversed in Sources and race research first.
+- Neil McCover Half and Lossiemouth Half: organiser pages still describe the previous edition, so not linked. Wickersley 10k: no organiser-owned site found.
+- Optional: make monthly lists read "half" and distance text when only a surface label exists; repeat the audit for 5K, 10-mile and marathon lists.
