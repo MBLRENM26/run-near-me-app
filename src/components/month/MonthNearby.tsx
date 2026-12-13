@@ -2,13 +2,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { geocodeOutward, geocodePostcode, isUkOutwardCode, isUkPostcode } from "@/lib/postcode";
-import { MONTH_RADII, type MonthLocation, type MonthRadius } from "@/lib/month-nearby";
+import { MONTH_RADII, type MonthLocation, type MonthNearbyAction, type MonthRadius } from "@/lib/month-nearby";
 import { trackLocationSet } from "@/lib/analytics";
 
 const STORAGE_KEY = "renm-month-nearby";
 export function MonthNearby({ point, radius, onChange }: {
   point: MonthLocation | null; radius: MonthRadius;
-  onChange: (point: MonthLocation | null, radius: MonthRadius) => void;
+  onChange: (point: MonthLocation | null, radius: MonthRadius, action: MonthNearbyAction) => void;
 }) {
   const [postcode, setPostcode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -24,7 +24,7 @@ export function MonthNearby({ point, radius, onChange }: {
         MONTH_RADII.includes(stored.radius)) {
         const restored = { postcode: stored.postcode, lat: stored.lat, lng: stored.lng };
         setPostcode(restored.postcode);
-        onChange(restored, stored.radius);
+        onChange(restored, stored.radius, "restore");
       }
     } catch { /* Storage is optional. */ }
     setReady(true);
@@ -60,7 +60,7 @@ export function MonthNearby({ point, radius, onChange }: {
       setError("We couldn't find that postcode. Check it and try again.");
       return;
     }
-    onChange(location, radius);
+    onChange(location, radius, "search");
     trackLocationSet("postcode", "monthly-list");
   }
   return (
@@ -75,14 +75,14 @@ export function MonthNearby({ point, radius, onChange }: {
         </div>
         <div>
           <label htmlFor="month-radius" className="mb-1 block text-sm font-medium">Within</label>
-          <select id="month-radius" value={radius} onChange={e => onChange(point, Number(e.target.value) as MonthRadius)}
+          <select id="month-radius" value={radius} onChange={e => onChange(point, Number(e.target.value) as MonthRadius, "radius")}
             className="h-11 w-full border border-input bg-background px-3 text-sm rounded-md focus-visible:outline-2 focus-visible:outline-ring">
             {MONTH_RADII.map(miles => <option key={miles} value={miles}>{miles} miles</option>)}
           </select>
         </div>
         <Button type="submit" className="h-11" disabled={!ready || busy}>{busy ? "Finding races…" : "Find races"}</Button>
         {point && <Button type="button" variant="outline" className="h-11" onClick={() => {
-          request.current++; setBusy(false); setError(null); onChange(null, 25);
+          request.current++; setBusy(false); setError(null); onChange(null, 25, "clear");
         }}>Clear</Button>}
       </div>
       {error && <p id="month-location-error" role="alert" className="text-sm text-destructive">{error}</p>}

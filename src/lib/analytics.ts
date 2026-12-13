@@ -22,6 +22,10 @@ type PlausibleFn = (
 declare global {
   interface Window {
     plausible?: PlausibleFn;
+    /** Built-in visit records (published site only). */
+    __lovableEvents?: {
+      track?: (event: string, properties?: Record<string, unknown>) => string | null;
+    };
   }
 }
 

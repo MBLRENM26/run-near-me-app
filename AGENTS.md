@@ -18,3 +18,5 @@
 - Brand icon formats share the same approved logo outline; the outlined `/renm-logo.svg` joins that R to the remaining letters for the public header and social artwork. Keep direct `/favicon.ico` replaced alongside versioned root icon links to avoid stale browser icons. Generic social artwork stays at `/og-image.png`; event-specific share photos retain precedence.
 
 - Monthly nearby filtering is client-only, uses `month-nearby.ts` for distances and `month-summary.ts` for recounts; preserve national totals and metadata to avoid changing discovery eligibility.
+
+- Visit-behaviour measurement uses built-in `project.*` records registered in `.lovable/events.json`, emitted inline in the existing handler beside any Plausible call; properties are choices and coarse buckets only (never postcodes, coordinates or URLs), so one visit can be followed end to end without storing location.

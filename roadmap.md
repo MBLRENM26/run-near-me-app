@@ -88,3 +88,14 @@ Open, waiting on Mike:
 - Jack Crawford 10K: official page is https://www.springburnharriers.co.uk/jack-crawford-10k-2027/ but the stored link is a reviewed, protected value; needs the review reversed in Sources and race research first.
 - Neil McCover Half and Lossiemouth Half: organiser pages still describe the previous edition, so not linked. Wickersley 10k: no organiser-owned site found.
 - Optional: make monthly lists read "half" and distance text when only a surface label exists; repeat the audit for 5K, 10-mile and marathon lists.
+
+## Monthly-list follow-through measurement (set 13 Dec 2026)
+
+Question: do runners use "Races near you" on monthly lists, and do they go on to race pages and official websites?
+
+- Baseline, 6–13 Dec 2026 (mostly before the box): 121 visits included a monthly list; 47 (39%) went on to a race page; 56 clicked something on the list.
+- Records added (published site only, no postcode or coordinates): `project.month_nearby_search`, `project.month_nearby_radius`, `project.month_nearby_clear`, `project.official_link_click`.
+- Measures: share of list visits that search; share of searches with no races, widened, cleared; race-page and official-website follow-through for nearby users vs other list visits, against the 39% baseline.
+- Reading rules: state counts behind every percentage; describe, do not claim cause; a click is a hand-off, not an entry; leave automated bursts out of rates.
+- Open: needs publishing. Reviews due 14 and 28 days after the publish date — Mike asks for "the monthly-list review".
+- 28-day guide: under 5% searching or mostly empty results → simplify, move or widen the default; healthy use at or above baseline → keep and consider other lists; clusters of empty results → catalogue coverage lead.

@@ -680,7 +680,8 @@ function EventDetailPage() {
             <DestinationPanel
               destinations={destinations}
               isPast={isPast}
-              onSelect={(d) =>
+              onSelect={(d) => {
+                window.__lovableEvents?.track?.("project.official_link_click", { slug: e.slug, destination_role: d.destinationRole });
                 trackOutboundClick({
                   slug: e.slug,
                   region: e.region,
@@ -691,8 +692,8 @@ function EventDetailPage() {
                   discipline: e.discipline ?? "road",
                   entry_domain: hostnameOf(d.href),
                   destination_role: d.destinationRole,
-                })
-              }
+                });
+              }}
             />
           )}
 
@@ -707,7 +708,11 @@ function EventDetailPage() {
                   href={primaryCta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
+                  onClick={() => {
+                    window.__lovableEvents?.track?.("project.official_link_click", {
+                      slug: e.slug,
+                      destination_role: classifyDestinationRole(primaryCta!.href, primaryCta!.label),
+                    });
                     trackOutboundClick({
                       slug: e.slug,
                       region: e.region,
@@ -721,8 +726,8 @@ function EventDetailPage() {
                         primaryCta!.href,
                         primaryCta!.label,
                       ),
-                    })
-                  }
+                    });
+                  }}
                 >
                   {primaryCta.label}
                   <ExternalLink className="h-4 w-4" />
@@ -741,7 +746,8 @@ function EventDetailPage() {
                     href={secondaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() =>
+                    onClick={() => {
+                      window.__lovableEvents?.track?.("project.official_link_click", { slug: e.slug, destination_role: classifyDestinationRole(secondaryCta.href, secondaryCta.label) });
                       trackOutboundClick({
                         slug: e.slug,
                         region: e.region,
@@ -755,8 +761,8 @@ function EventDetailPage() {
                           secondaryCta.href,
                           secondaryCta.label,
                         ),
-                      })
-                    }
+                      });
+                    }}
                     className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
                   >
                     <span>
@@ -795,7 +801,8 @@ function EventDetailPage() {
                       href={ul.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() =>
+                      onClick={() => {
+                        window.__lovableEvents?.track?.("project.official_link_click", { slug: e.slug, destination_role: classifyDestinationRole(ul.href, ul.label) });
                         trackOutboundClick({
                           slug: e.slug,
                           region: e.region,
@@ -806,8 +813,8 @@ function EventDetailPage() {
                           discipline: e.discipline ?? "road",
                           entry_domain: hostnameOf(ul.href),
                           destination_role: classifyDestinationRole(ul.href, ul.label),
-                        })
-                      }
+                        });
+                      }}
                       className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
                     >
                       <span>
@@ -830,7 +837,8 @@ function EventDetailPage() {
                     href={pastOrganiserLink.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() =>
+                    onClick={() => {
+                      window.__lovableEvents?.track?.("project.official_link_click", { slug: e.slug, destination_role: classifyDestinationRole(pastOrganiserLink!.href) });
                       trackOutboundClick({
                         slug: e.slug,
                         region: e.region,
@@ -841,8 +849,8 @@ function EventDetailPage() {
                         discipline: e.discipline ?? "road",
                         entry_domain: hostnameOf(pastOrganiserLink!.href),
                         destination_role: classifyDestinationRole(pastOrganiserLink!.href),
-                      })
-                    }
+                      });
+                    }}
                     className="font-medium text-primary hover:underline"
                   >
                     Visit organiser website

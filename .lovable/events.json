@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.month_nearby_clear": {
+      "event_schema_version": 1,
+      "description": "A visitor cleared their nearby search on a monthly list.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "list": {
+            "type": "string"
+          },
+          "month": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "list",
+          "month"
+        ],
+        "type": "object"
+      }
+    },
+    "project.month_nearby_radius": {
+      "event_schema_version": 1,
+      "description": "A visitor with a nearby search active changed the radius on a monthly list, by the selector or the widen prompt.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "from_radius": {
+            "type": "number"
+          },
+          "full_postcode": {
+            "type": "boolean"
+          },
+          "list": {
+            "type": "string"
+          },
+          "matched": {
+            "enum": [
+              "0",
+              "1-2",
+              "3-9",
+              "10+"
+            ],
+            "type": "string"
+          },
+          "month": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "via": {
+            "enum": [
+              "select",
+              "widen"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "list",
+          "month",
+          "radius",
+          "from_radius",
+          "matched",
+          "via"
+        ],
+        "type": "object"
+      }
+    },
+    "project.month_nearby_search": {
+      "event_schema_version": 1,
+      "description": "A visitor searched a postcode in the Races near you box on a monthly list. The postcode itself is never recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "full_postcode": {
+            "type": "boolean"
+          },
+          "list": {
+            "type": "string"
+          },
+          "matched": {
+            "enum": [
+              "0",
+              "1-2",
+              "3-9",
+              "10+"
+            ],
+            "type": "string"
+          },
+          "month": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "list",
+          "month",
+          "radius",
+          "matched",
+          "full_postcode"
+        ],
+        "type": "object"
+      }
+    },
+    "project.official_link_click": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked through from a race page to an official website. A hand-off only, not an entry.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "destination_role": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "destination_role"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

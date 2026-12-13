@@ -14,7 +14,7 @@ import { buildMonthSummary, isIndexableMonth, weekendSaturday } from "@/lib/mont
 import { monthSlugFromKey } from "@/lib/month-slug";
 import { summarizeMonthHostClubs } from "@/lib/month-host-clubs";
 import { MonthNearby } from "./MonthNearby";
-import { filterMonthNearby, type MonthLocation, type MonthRadius } from "@/lib/month-nearby";
+import { filterMonthNearby, nearbyUsageProps, type MonthLocation, type MonthRadius } from "@/lib/month-nearby";
 import { Button } from "@/components/ui/button";
 
 const SIBLINGS: { key: DistanceKey | "all"; label: string }[] = [
@@ -209,11 +209,25 @@ function MonthBody({
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 space-y-8">
       <div className="border-t border-border pt-6 space-y-3">
-        <MonthNearby point={point} radius={radius} onChange={(location, miles) => { setPoint(location); setRadius(miles); }} />
+        <MonthNearby point={point} radius={radius} onChange={(location, miles, action) => {
+          // Usage records for the monthly-list review: choices only, never the postcode.
+          if (action === "search" && location) {
+            window.__lovableEvents?.track?.("project.month_nearby_search", nearbyUsageProps(pageKey, monthKey, events, location, miles));
+          } else if (action === "radius" && location && miles !== radius) {
+            window.__lovableEvents?.track?.("project.month_nearby_radius", { ...nearbyUsageProps(pageKey, monthKey, events, location, miles), from_radius: radius, via: "select" });
+          } else if (action === "clear" && point) {
+            window.__lovableEvents?.track?.("project.month_nearby_clear", { list: pageKey, month: monthKey });
+          }
+          setPoint(location); setRadius(miles);
+        }} />
         {point && <div role="status" className="space-y-2 text-sm">
           <p>{shown.length} {noun} within {radius} miles of {point.postcode} <span className="text-muted-foreground">· straight-line distances</span></p>
           {nearby.missing > 0 && <p className="text-muted-foreground">{nearby.missing} race{nearby.missing === 1 ? " has" : "s have"} no map pin and cannot be included in nearby results.</p>}
-          {nearby.events.length === 0 && <p>No races within {radius} miles.{radius < 100 && <> <Button type="button" variant="link" className="h-11 px-1" onClick={() => setRadius(radius < 50 ? 50 : 100)}>Try {radius < 50 ? 50 : 100} miles</Button></>}</p>}
+          {nearby.events.length === 0 && <p>No races within {radius} miles.{radius < 100 && <> <Button type="button" variant="link" className="h-11 px-1" onClick={() => {
+            const wider = radius < 50 ? 50 : 100;
+            window.__lovableEvents?.track?.("project.month_nearby_radius", { ...nearbyUsageProps(pageKey, monthKey, events, point, wider), from_radius: radius, via: "widen" });
+            setRadius(wider);
+          }}>Try {radius < 50 ? 50 : 100} miles</Button></>}</p>}
         </div>}
       </div>
       {summary && summary.total > 0 && (

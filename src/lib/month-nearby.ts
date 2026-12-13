@@ -21,3 +21,27 @@ export function filterMonthNearby<T extends { lat: number | null; lng: number | 
   }
   return { events: nearby, missing };
 }
+
+export type MonthNearbyAction = "search" | "radius" | "clear" | "restore";
+
+/** Coarse result size, so exact counts for small areas are never recorded. */
+export function matchedBucket(count: number): "0" | "1-2" | "3-9" | "10+" {
+  if (count <= 0) return "0";
+  if (count <= 2) return "1-2";
+  if (count <= 9) return "3-9";
+  return "10+";
+}
+
+/**
+ * Properties for the nearby usage records. Built only from the list, month,
+ * radius and a result bucket: the postcode and coordinates never leave the page.
+ */
+export function nearbyUsageProps<T extends { lat: number | null; lng: number | null }>(
+  list: string, month: string, events: T[], point: MonthLocation, radius: number,
+) {
+  return {
+    list, month, radius,
+    matched: matchedBucket(filterMonthNearby(events, point, radius).events.length),
+    full_postcode: /\s|^[A-Za-z]{1,2}\d[A-Za-z\d]?\d[A-Za-z]{2}$/.test(point.postcode.trim()),
+  };
+}

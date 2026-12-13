@@ -23,3 +23,19 @@ describe("monthly nearby filtering", () => {
     expect(filterMonthNearby(events, null, 25)).toEqual({ events, missing: 0 });
   });
 });
+
+import { matchedBucket, nearbyUsageProps } from "./month-nearby";
+
+describe("nearby usage records", () => {
+  it("buckets result counts", () => {
+    expect([0, 1, 2, 3, 9, 10, 250].map(matchedBucket)).toEqual(["0", "1-2", "1-2", "3-9", "3-9", "10+", "10+"]);
+  });
+  it("never includes the postcode or coordinates", () => {
+    const point = { lat: 53.7997, lng: -1.5492, postcode: "LS1 4AP" };
+    const props = nearbyUsageProps("half-marathon", "2027-03", [{ lat: 53.8, lng: -1.55 }, { lat: 51.5, lng: -0.1 }, { lat: null, lng: null }], point, 25);
+    expect(props).toEqual({ list: "half-marathon", month: "2027-03", radius: 25, matched: "1-2", full_postcode: true });
+    const text = JSON.stringify(props);
+    for (const secret of ["LS1", "4AP", "53.79", "-1.54"]) expect(text).not.toContain(secret);
+    expect(nearbyUsageProps("all", "2027-03", [], { ...point, postcode: "M1" }, 10)).toMatchObject({ matched: "0", full_postcode: false });
+  });
+});
