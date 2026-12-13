@@ -10,9 +10,11 @@ import type { MonthPageData } from "@/lib/month-page.functions";
 import { formatMonthYearLong } from "@/lib/month-slug";
 import { SITE_URL } from "@/lib/site";
 import { DISTANCE_PAGES, type DistanceKey } from "@/lib/distance-filters";
-import { isIndexableMonth, weekendSaturday } from "@/lib/month-summary";
+import { buildMonthSummary, isIndexableMonth, weekendSaturday } from "@/lib/month-summary";
 import { monthSlugFromKey } from "@/lib/month-slug";
 import { summarizeMonthHostClubs } from "@/lib/month-host-clubs";
+import { MonthNearby } from "./MonthNearby";
+import { filterMonthNearby, type MonthLocation, type MonthRadius } from "@/lib/month-nearby";
 import { Button } from "@/components/ui/button";
 
 const SIBLINGS: { key: DistanceKey | "all"; label: string }[] = [
@@ -44,8 +46,9 @@ function groupLabel(iso: string): string {
   return `Weekend of ${f(d, { day: "numeric" })}–${f(sun, { day: "numeric", month: "long" })}`;
 }
 
-function toCard(e: MonthPageData["events"][number]): EventCardData {
+function toCard(e: MonthPageData["events"][number] & { distanceMiles?: number }): EventCardData {
   return {
+    distanceMiles: e.distanceMiles,
     id: e.id,
     slug: e.slug,
     name: e.name,
@@ -153,13 +156,20 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 function MonthBody({
   data, distanceKey, noun, monthLabel,
 }: { data: MonthPageData; distanceKey?: DistanceKey; noun: string; monthLabel: string }) {
-  const { events, summary, monthKey } = data;
+  const { events, monthKey } = data;
+  const [point, setPoint] = useState<MonthLocation | null>(null);
+  const [radius, setRadius] = useState<MonthRadius>(25);
   const [region, setRegion] = useState<string | null>(null);
   const [terrain, setTerrain] = useState<string | null>(null);
   const courseIds = useMemo(() => new Set(data.courseMapIds ?? []), [data.courseMapIds]);
 
+  const nearby = useMemo(() => filterMonthNearby(events, point, radius), [events, point, radius]);
+  const summary = useMemo(() => point
+    ? buildMonthSummary(monthKey, nearby.events, courseIds)
+    : data.summary, [point, monthKey, nearby.events, courseIds, data.summary]);
+
   const shown = useMemo(() => {
-    return featuredFirst(events).filter((e) => {
+    return featuredFirst(nearby.events).filter((e) => {
       if (region && e.region !== region) return false;
       if (terrain) {
         const tags = e.terrain_tags;
@@ -167,7 +177,7 @@ function MonthBody({
       }
       return true;
     });
-  }, [events, region, terrain]);
+  }, [nearby.events, region, terrain]);
 
   const hostClubs = useMemo(() => summarizeMonthHostClubs(monthKey, shown, data.hostClubs ?? []), [monthKey, shown, data.hostClubs]);
 
@@ -198,6 +208,14 @@ function MonthBody({
 
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 space-y-8">
+      <div className="border-t border-border pt-6 space-y-3">
+        <MonthNearby point={point} radius={radius} onChange={(location, miles) => { setPoint(location); setRadius(miles); }} />
+        {point && <div role="status" className="space-y-2 text-sm">
+          <p>{shown.length} {noun} within {radius} miles of {point.postcode} <span className="text-muted-foreground">· straight-line distances</span></p>
+          {nearby.missing > 0 && <p className="text-muted-foreground">{nearby.missing} race{nearby.missing === 1 ? " has" : "s have"} no map pin and cannot be included in nearby results.</p>}
+          {nearby.events.length === 0 && <p>No races within {radius} miles.{radius < 100 && <> <Button type="button" variant="link" className="h-11 px-1" onClick={() => setRadius(radius < 50 ? 50 : 100)}>Try {radius < 50 ? 50 : 100} miles</Button></>}</p>}
+        </div>}
+      </div>
       {summary && summary.total > 0 && (
         <div className="border-y border-border py-6 space-y-5">
           {summary.weekends.some((w) => w.saturdayCount + w.sundayCount > 0) && (

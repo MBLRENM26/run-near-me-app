@@ -83,8 +83,8 @@ export const trackSearchResultClick = (props: {
   results_count: number;
 }) => track("Search Result Click", props);
 
-export const trackLocationSet = (method: "device" | "postcode") =>
-  track("Location Set", { method });
+export const trackLocationSet = (method: "device" | "postcode", surface?: string) =>
+  track("Location Set", { method, surface });
 
 export const trackFilter = (props: {
   page: string;

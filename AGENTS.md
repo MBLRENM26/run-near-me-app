@@ -16,3 +16,5 @@
 - Public visual styling uses semantic global theme tokens and shared Header/EventCard/DistanceNav plus the shared distance, month, weekend, terrain and taxonomy templates; use unframed support forms and directory rows, keep dates data-only and imagery clearance-gated so presentation cannot alter discovery or imply race facts.
 - The club-detail route renders an Outlet for its nested claim page, so the public claim URL shows the form with its own shell instead of repeating the club page.
 - Brand icon formats share the same approved logo outline; the outlined `/renm-logo.svg` joins that R to the remaining letters for the public header and social artwork. Keep direct `/favicon.ico` replaced alongside versioned root icon links to avoid stale browser icons. Generic social artwork stays at `/og-image.png`; event-specific share photos retain precedence.
+
+- Monthly nearby filtering is client-only, uses `month-nearby.ts` for distances and `month-summary.ts` for recounts; preserve national totals and metadata to avoid changing discovery eligibility.

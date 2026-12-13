@@ -1,5 +1,11 @@
 # Roadmap (19 Oct 2026)
 
+## Nearby monthly lists (approved 12 Dec 2026)
+- [x] Add postcode/radius filtering, nearby summaries and tab-session recall to all monthly lists; preserve national totals and metadata.
+- [x] Test nearby rules and desktop/mobile journeys: 16 regression tests passed; outward/full postcode, radius, month persistence, invalid postcode, empty range, widen and clear checked.
+- [ ] Publish after preview acceptance. Blocker: Mike’s publication.
+
+
 ## Scottish slug inventory repair (approved 7 Dec 2026)
 - [x] Paginate global slug ownership and Scotland-scoped identities; 27 regression tests passed, including collisions beyond 1000 rows and later-page failures. Authorised preview rerun saved a successful receipt at 06:41 UTC: 82 fetched, 60 running, 58 written (29 new, 29 updated), two duplicates skipped. Turkey Trot page returned 200 with the correct 13 Dec date and no browser errors. No schema, media or research changes.
 - [ ] Publish the inventory repair so the scheduled production sync uses it. Blocker: Mike's publication; the successful rerun has already updated the shared database.

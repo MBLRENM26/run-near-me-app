@@ -16,7 +16,7 @@ import type { MonthHostClub } from "@/lib/month-host-clubs";
 
 export type MonthPageData = {
   hostClubs: MonthHostClub[];
-  events: DistanceEvent[];
+  events: (DistanceEvent & { lat: number | null; lng: number | null })[];
   total: number;
   /** "YYYY-MM" */
   monthKey: string;
@@ -124,6 +124,8 @@ export const getEventsForMonth = createServerFn({ method: "GET" })
       date_is_estimated: boolean | null;
       is_recurring: boolean | null;
       governance: string | null;
+      lat: number | null;
+      lng: number | null;
     };
 
     const all: Row[] = [];
@@ -131,7 +133,7 @@ export const getEventsForMonth = createServerFn({ method: "GET" })
     for (let from0 = 0; ; from0 += pageSize) {
       const { data: rows, error } = await supabaseAdmin
         .from("events")
-        .select(DISCOVERY_EVENT_COLUMNS)
+        .select(`${DISCOVERY_EVENT_COLUMNS}, lat, lng`)
         .eq("status", "ACTIVE")
         .gte("sort_date", from)
         .lte("sort_date", to)
@@ -161,7 +163,9 @@ export const getEventsForMonth = createServerFn({ method: "GET" })
         )
       : trusted;
 
-    const events: DistanceEvent[] = filtered.map((r) => ({
+    const events: MonthPageData["events"] = filtered.map((r) => ({
+      lat: r.lat,
+      lng: r.lng,
       id: r.id,
       slug: r.slug,
       name: r.name,
